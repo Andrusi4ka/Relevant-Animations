@@ -29,7 +29,7 @@ $rlan_devices = Relevant_Animations_Schema::devices();
 			<?php esc_html_e( 'Play again', 'relevant-animations' ); ?>
 		</button>
 	</div>
-	<p class="description rlan-preview__note" id="rlan-preview-off" hidden><?php esc_html_e( 'This animation does not play on this device: it is not ticked in Devices.', 'relevant-animations' ); ?></p>
+	<p class="description rlan-preview__note" id="rlan-preview-off" hidden><?php esc_html_e( 'This animation does not play on this device: it is off for it in Element → Plays on.', 'relevant-animations' ); ?></p>
 	<p class="description rlan-preview__note" id="rlan-preview-scroll" hidden><?php esc_html_e( 'Parallax follows the scroll: scroll inside the screen to see the picture move.', 'relevant-animations' ); ?></p>
 	<p class="description rlan-preview__note" id="rlan-preview-empty" hidden><?php esc_html_e( 'With Children ticked, the sample has nothing inside to animate.', 'relevant-animations' ); ?></p>
 	<p class="description rlan-preview__note" id="rlan-preview-calm" hidden><?php esc_html_e( 'Your system asks for less motion: on the site you will see no animation, like other visitors who asked for it. The preview plays it anyway.', 'relevant-animations' ); ?></p>

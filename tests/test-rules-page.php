@@ -46,7 +46,10 @@ class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
 
 	public function test_the_tiles_words() {
 		$texts = Relevant_Animations_Rules_Page::editor_data()['texts'];
-		foreach ( array( 'turn', 'delete', 'duplicate', 'move', 'copy' ) as $key ) {
+		$this->assertSame( 'Off', $texts['off'] );
+		$this->assertSame( 'Only this one', $texts['one'] );
+		$this->assertSame( 'All like it', $texts['all'] );
+		foreach ( array( 'delete', 'duplicate', 'move', 'copy' ) as $key ) {
 			$this->assertStringContainsString( '%s', $texts[ $key ], $key );
 		}
 	}
@@ -89,10 +92,7 @@ class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
 		$this->assertSame( 'Hero', $data['rules'][0]['title'] );
 		$this->assertSame( Relevant_Animations_Schema::defaults(), $data['defaults'] );
 		$this->assertSame( Relevant_Animations_Schema::animations( 'image' ), $data['animations']['image'] );
-		$this->assertSame( array( 'desktop', 'tablet', 'phone' ), array_keys( $data['deviceIcons'] ) );
-		foreach ( array_keys( Relevant_Animations_Schema::types() ) as $type ) {
-			$this->assertArrayHasKey( $type, $data['icons'] );
-		}
+		$this->assertSame( Relevant_Animations_Schema::types(), $data['types'] );
 	}
 
 	public function test_what_the_script_gets_cannot_close_its_tag() {

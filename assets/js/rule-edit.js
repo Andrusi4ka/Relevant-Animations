@@ -9,7 +9,6 @@
  * - The selector is checked as it is typed: what the server would not keep
  *   (the same characters as Relevant_Animations_Sanitize::selector()), or
  *   what the browser cannot read, is said under the field and stops saving.
- * - With no device ticked, saving stops too.
  * - The Save box's arrow folds it, as WordPress's boxes.
  * - window.relevantAnimationsForm: for the editor (assets/js/editor.js),
  *   which fills these fields with the element chosen and checks them all.
@@ -91,12 +90,6 @@
 		return ! problem;
 	}
 
-	function checkDevices() {
-		var ticked = document.querySelectorAll( '#rlan-devices input:checked' ).length > 0;
-		say( 'rlan-devices-error', ticked ? '' : texts.noDevice );
-		return ticked;
-	}
-
 	function foldable( box ) {
 		var button = box.querySelector( '.handlediv' );
 		button.addEventListener( 'click', function () {
@@ -114,7 +107,6 @@
 			}
 			showRows();
 			checkSelector();
-			checkDevices();
 		},
 		// What is wrong with a selector, '' when nothing; an empty one too.
 		problem: function ( value ) {
@@ -133,7 +125,6 @@
 			foldable( document.getElementById( 'rlan-save' ) );
 		}
 		field( 'selector' ).addEventListener( 'input', checkSelector );
-		field( 'devices' ).addEventListener( 'change', checkDevices );
 		showRows();
 	} );
 }() );

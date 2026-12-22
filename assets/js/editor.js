@@ -9,7 +9,7 @@
  * pages-field.js, the preview follow); what is changed there goes back
  * into it at once. "Update" sends them all, in the tiles' order, as JSON
  * (Relevant_Animations_Actions) — not while one of them has a selector
- * the site cannot use or no device: that one is chosen to be fixed.
+ * the site cannot use: that one is chosen to be fixed.
  */
 ( function () {
 	'use strict';
@@ -75,10 +75,12 @@
 			return box.value;
 		} );
 		rule.pages = window.relevantAnimationsPages.get();
+		// Off: on no device.
+		rule.enabled = rule.devices.length > 0;
 	}
 
 	function problem( rule ) {
-		return window.relevantAnimationsForm.problem( rule.selector ) || ( rule.devices.length ? '' : 'devices' );
+		return window.relevantAnimationsForm.problem( rule.selector );
 	}
 
 	function nameOf( rule ) {
@@ -100,23 +102,31 @@
 		return element;
 	}
 
-	// A tile's main part: its type, name, animation and devices; a click chooses it.
+	// One element or all like it, by its selector: an id at its end, or the
+	// path "Pick on the page" makes for "Only this one". Several selectors,
+	// or any other: all that it finds.
+	function scopeOf( selector ) {
+		var value = String( selector || '' ).trim();
+		var last = value.split( /\s*[\s>+~]\s*/ ).pop();
+		if ( '' === value || value.indexOf( ',' ) !== -1 ) {
+			return texts.all;
+		}
+		return last.indexOf( '#' ) !== -1 || ( value.indexOf( ' > ' ) !== -1 && value.indexOf( ':nth-of-type(' ) !== -1 ) ? texts.one : texts.all;
+	}
+
+	// A tile's main part: its name; its type and animation; one element or
+	// all, "Off" when it plays on no device. A click chooses it.
 	function tileMain( rule, index ) {
 		var main = make( 'button', 'rlan-tile__main' );
-		var devices = make( 'span', 'rlan-tile__devices' );
+		var scope = make( 'span', 'rlan-tile__scope', scopeOf( rule.selector ) );
 		main.type = 'button';
 		main.setAttribute( 'aria-pressed', index === state.current ? 'true' : 'false' );
-		main.appendChild( icon( 'rlan-tile__type ' + ( data.icons[ rule.type ] || '' ) ) );
-		// Its place: of two that find the same part of the site, the first plays.
-		main.appendChild( make( 'span', 'rlan-tile__number', String( index + 1 ) ) );
 		main.appendChild( make( 'span', 'rlan-tile__name', nameOf( rule ) ) );
-		main.appendChild( make( 'span', 'rlan-tile__animation', ( data.animations[ rule.type ] || {} )[ rule.animation ] || '' ) );
-		rule.devices.forEach( function ( device ) {
-			var mark = icon( data.deviceIcons[ device ] || '' );
-			mark.title = data.devices[ device ] || device;
-			devices.appendChild( mark );
-		} );
-		main.appendChild( devices );
+		main.appendChild( make( 'span', 'rlan-tile__animation', [ data.types[ rule.type ], ( data.animations[ rule.type ] || {} )[ rule.animation ] ].filter( Boolean ).join( ' · ' ) ) );
+		if ( ! rule.enabled ) {
+			scope.appendChild( make( 'span', 'rlan-tile__off', texts.off ) );
+		}
+		main.appendChild( scope );
 		main.addEventListener( 'click', function () {
 			choose( index );
 		} );
@@ -135,11 +145,6 @@
 	function tile( rule, index ) {
 		var item = make( 'li', 'rlan-tile' );
 		var name = nameOf( rule );
-		var turn = tileButton( 'rlan-switch rlan-tile__switch', texts.turn.replace( '%s', name ), function () {
-			rule.enabled = ! rule.enabled;
-			markDirty();
-			render();
-		} );
 		var remove = tileButton( 'rlan-tile__delete', texts.delete.replace( '%s', name ), function () {
 			removeAt( index );
 		} );
@@ -151,12 +156,14 @@
 		item.classList.toggle( 'is-current', index === state.current );
 		item.classList.toggle( 'is-off', ! rule.enabled );
 		item.classList.toggle( 'has-problem', '' !== problem( rule ) );
-		turn.setAttribute( 'role', 'switch' );
-		turn.setAttribute( 'aria-checked', rule.enabled ? 'true' : 'false' );
+		var actions = make( 'span', 'rlan-tile__actions' );
 		remove.appendChild( icon( 'dashicons-trash' ) );
 		twin.appendChild( icon( 'dashicons-admin-page' ) );
 		handle.appendChild( icon( 'dashicons-move' ) );
-		[ handle, tileMain( rule, index ), turn, twin, remove ].forEach( function ( part ) {
+		// Duplicate and Delete: shown as the tile is pointed at or in focus.
+		actions.appendChild( twin );
+		actions.appendChild( remove );
+		[ handle, tileMain( rule, index ), actions ].forEach( function ( part ) {
 			item.appendChild( part );
 		} );
 		return item;
@@ -266,9 +273,7 @@
 			event.stopImmediatePropagation();
 			choose( wrong );
 			window.relevantAnimationsSections.openProblem();
-			if ( problem( state.list[ wrong ] ) !== 'devices' ) {
-				field( 'selector' ).focus();
-			}
+			field( 'selector' ).focus();
 			return;
 		}
 		document.getElementById( 'rlan-rules-data' ).value = JSON.stringify( state.list );

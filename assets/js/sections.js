@@ -6,9 +6,8 @@
  *   next element and the next visit.
  * - A card with no field shown (rule-edit.js hides them by the animation)
  *   is not drawn; a section with no card is not in the menu.
- * - A section with something to fix (a selector the site cannot use, no
- *   device) is marked in the menu.
- * - The element type's buttons set its hidden field and say it changed.
+ * - A section with something to fix (a selector the site cannot use) is
+ *   marked in the menu.
  * - window.relevantAnimationsSections: for the editor (editor.js).
  */
 ( function () {
@@ -63,18 +62,10 @@
 		} catch ( error ) {}
 	}
 
-	function syncTypes() {
-		var value = document.getElementById( 'rlan-type' ).value;
-		all( '.rlan-types [data-type]' ).forEach( function ( button ) {
-			button.setAttribute( 'aria-pressed', button.getAttribute( 'data-type' ) === value ? 'true' : 'false' );
-		} );
-	}
-
 	// The cards, the menu and its marks as the fields now are.
 	function update() {
 		var first = '';
 		var openOne = '';
-		syncTypes();
 		sections().forEach( function ( section ) {
 			var key = section.getAttribute( 'data-section' );
 			var cards = all( '.rlan-card', section );
@@ -102,15 +93,6 @@
 		}
 	}
 
-	function chooseType( button ) {
-		var field = document.getElementById( 'rlan-type' );
-		if ( field.value === button.getAttribute( 'data-type' ) ) {
-			return;
-		}
-		field.value = button.getAttribute( 'data-type' );
-		field.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-	}
-
 	window.relevantAnimationsSections = { update: update, open: open, openProblem: openProblem };
 
 	document.addEventListener( 'DOMContentLoaded', function () {
@@ -121,11 +103,6 @@
 		all( '.rlan-sections__item' ).forEach( function ( button ) {
 			button.addEventListener( 'click', function () {
 				open( button.getAttribute( 'data-section' ) );
-			} );
-		} );
-		all( '.rlan-types [data-type]' ).forEach( function ( button ) {
-			button.addEventListener( 'click', function () {
-				chooseType( button );
 			} );
 		} );
 		// After rule-edit.js has shown or hidden the rows.

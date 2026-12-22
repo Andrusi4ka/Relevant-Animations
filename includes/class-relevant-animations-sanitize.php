@@ -33,6 +33,10 @@ class Relevant_Animations_Sanitize {
 		$clean['pages']   = self::pages( isset( $raw['pages'] ) ? $raw['pages'] : array() );
 		$clean['devices'] = self::devices( isset( $raw['devices'] ) ? $raw['devices'] : array() );
 		$clean['saved']   = isset( $raw['saved'] ) && is_numeric( $raw['saved'] ) ? absint( $raw['saved'] ) : 0;
+		// On or off by its devices: one turned off (as before the switch on each
+		// device) plays on none; on, while one device is.
+		$clean['devices'] = $clean['enabled'] ? $clean['devices'] : array();
+		$clean['enabled'] = array() !== $clean['devices'];
 		return array_merge( $rule, $clean );
 	}
 

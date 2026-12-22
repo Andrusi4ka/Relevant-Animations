@@ -1,7 +1,8 @@
 <?php
 /**
- * Section Element: what kind of element (its type), which ones of the site,
- * what of them animates, and what to do where the theme animates them too.
+ * Section Element: its name, the devices it plays on (none: off), which
+ * elements of the site, what of them animates, and what to do where the theme animates
+ * them too. Its type is chosen as it is added (views/add-modal.php).
  *
  * @package Relevant_Animations
  *
@@ -14,12 +15,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- the fields escape their values.
 ?>
+<div class="rlan-card rlan-card--name">
+	<div class="rlan-row">
+		<label class="rlan-row__label" for="rlan-title"><?php esc_html_e( 'Name', 'relevant-animations' ); ?></label>
+		<div class="rlan-row__field">
+			<input type="text" id="rlan-title" name="<?php echo esc_attr( Relevant_Animations_Fields::name( 'title' ) ); ?>" value="<?php echo esc_attr( $rule['title'] ); ?>" maxlength="100">
+			<p class="description"><?php esc_html_e( 'Optional, for its tile only.', 'relevant-animations' ); ?></p>
+		</div>
+	</div>
+</div>
+<div class="rlan-card">
+	<h3 class="rlan-card__title"><?php esc_html_e( 'Plays on', 'relevant-animations' ); ?></h3>
+	<div class="rlan-row">
+		<div class="rlan-row__field">
+			<?php echo Relevant_Animations_Fields::devices( $rule['devices'] ); ?>
+			<p class="description"><?php esc_html_e( 'Turn it on or off for each device, by the width of the window: phones up to 767 px, tablets up to 1024 px. Off on all three: it does not play.', 'relevant-animations' ); ?></p>
+		</div>
+	</div>
+</div>
 <div class="rlan-card">
 	<h3 class="rlan-card__title"><?php esc_html_e( 'Which elements', 'relevant-animations' ); ?></h3>
-	<div class="rlan-row">
-		<span class="rlan-row__label"><?php esc_html_e( 'Element type', 'relevant-animations' ); ?></span>
-		<div class="rlan-row__field"><?php echo Relevant_Animations_Fields::types( $rule['type'] ); ?></div>
-	</div>
 	<div class="rlan-row">
 		<label class="rlan-row__label" for="rlan-selector"><?php esc_html_e( 'Selector', 'relevant-animations' ); ?></label>
 		<div class="rlan-row__field">
@@ -29,13 +44,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 			<p class="rlan-field-error" id="rlan-selector-error" role="alert" hidden></p>
 			<p class="description" id="rlan-selector-help"><?php esc_html_e( 'A CSS selector: a class (.hero-title), an id (#about), a tag (h2), or a mix (.services .card). Several, separated by commas.', 'relevant-animations' ); ?></p>
-		</div>
-	</div>
-	<div class="rlan-row">
-		<label class="rlan-row__label" for="rlan-title"><?php esc_html_e( 'Name', 'relevant-animations' ); ?></label>
-		<div class="rlan-row__field">
-			<input type="text" id="rlan-title" name="<?php echo esc_attr( Relevant_Animations_Fields::name( 'title' ) ); ?>" value="<?php echo esc_attr( $rule['title'] ); ?>" maxlength="100">
-			<p class="description"><?php esc_html_e( 'Optional, for its tile only.', 'relevant-animations' ); ?></p>
 		</div>
 	</div>
 </div>

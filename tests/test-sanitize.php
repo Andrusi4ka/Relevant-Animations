@@ -112,4 +112,23 @@ class Test_Relevant_Animations_Sanitize extends Relevant_Animations_TestCase {
 		$rule = Relevant_Animations_Sanitize::rule( array( 'script' => 'alert(1)' ) );
 		$this->assertArrayNotHasKey( 'script', $rule );
 	}
+
+	public function test_on_or_off_by_its_devices() {
+		$on = Relevant_Animations_Sanitize::rule( array( 'enabled' => '1', 'devices' => array( 'phone' ) ) );
+		$this->assertTrue( $on['enabled'] );
+		$this->assertSame( array( 'phone' ), $on['devices'] );
+		// On no device: off.
+		$none = Relevant_Animations_Sanitize::rule( array( 'enabled' => '1', 'devices' => array() ) );
+		$this->assertFalse( $none['enabled'] );
+		// Turned off before the devices said it: on none.
+		$old = Relevant_Animations_Sanitize::rule( array( 'enabled' => '', 'devices' => array( 'desktop', 'phone' ) ) );
+		$this->assertFalse( $old['enabled'] );
+		$this->assertSame( array(), $old['devices'] );
+	}
+
+	public function test_an_element_on_no_device_is_kept_and_plays_nowhere() {
+		$id = Relevant_Animations_Rules::save( '', array( 'devices' => array() ) + $this->rule( 'h2' ) );
+		$this->assertSame( array(), Relevant_Animations_Rules::get( $id )['devices'] );
+		$this->assertFalse( Relevant_Animations_Rules::get( $id )['enabled'] );
+	}
 }

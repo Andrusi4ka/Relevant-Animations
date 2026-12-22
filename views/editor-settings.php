@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $rlan_sections = Relevant_Animations_Rules_Page::sections();
 ?>
 <div class="rlan-settings" id="rlan-settings-body" hidden>
+	<?php echo Relevant_Animations_Fields::type( $rule['type'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the field. ?>
 	<div class="rlan-settings__layout">
 		<nav class="rlan-sections" aria-label="<?php esc_attr_e( 'Settings sections', 'relevant-animations' ); ?>">
 			<?php foreach ( $rlan_sections as $rlan_key => $rlan_section ) : ?>

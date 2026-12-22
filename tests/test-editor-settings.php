@@ -31,20 +31,20 @@ class Test_Relevant_Animations_Editor_Settings extends Relevant_Animations_TestC
 	public function test_no_card_over_the_sections() {
 		$html = $this->page();
 		$this->assertStringNotContainsString( 'rlan-card--main', $html );
-		// The menu comes first in the settings.
-		$this->assertLessThan( strpos( $html, 'id="rlan-type"' ), strpos( $html, 'class="rlan-sections"' ) );
+		// The type: kept only, chosen as it is added; no buttons for it.
+		$this->assertStringNotContainsString( 'rlan-types', $html );
 		$this->assertStringContainsString( '<input type="hidden" id="rlan-type" name="rule[type]" value="' . Relevant_Animations_Schema::defaults()['type'] . '">', $html );
 	}
 	public function test_each_field_in_its_section() {
 		$html = $this->page();
 		$in   = array(
-			array( 'element', 'type' ),
+			array( 'element', 'devices' ),
 			array( 'element', 'selector' ),
 			array( 'animation', 'animation' ),
 			array( 'animation', 'distance' ),
 			array( 'timing', 'stagger' ),
 			array( 'start', 'trigger' ),
-			array( 'where', 'devices' ),
+			array( 'where', 'pages' ),
 		);
 		foreach ( $in as list( $section, $field ) ) {
 			$start = strpos( $html, 'id="rlan-section-' . $section . '"' );
@@ -65,10 +65,23 @@ class Test_Relevant_Animations_Editor_Settings extends Relevant_Animations_TestC
 		$this->assertStringContainsString( 'dashicons-smartphone', $devices );
 	}
 
-	public function test_the_type_buttons() {
-		$html = Relevant_Animations_Fields::types( 'image' );
-		$this->assertStringContainsString( 'data-type="image" aria-pressed="true"', $html );
-		$this->assertStringContainsString( 'data-type="text" aria-pressed="false"', $html );
-		$this->assertStringContainsString( 'value="image"', $html );
+	public function test_plays_on_comes_first_in_element() {
+		$html    = $this->page();
+		$section = strpos( $html, 'id="rlan-section-element"' );
+		$this->assertLessThan( strpos( $html, 'Which elements' ), strpos( $html, 'Plays on', $section ) );
+		$this->assertGreaterThan( $section, strpos( $html, 'Plays on' ) );
+		$this->assertStringNotContainsString( 'rlan-devices-error', $html );
+	}
+
+	public function test_name_comes_first_in_element() {
+		$html    = $this->page();
+		$section = strpos( $html, 'id="rlan-section-element"' );
+		$name    = strpos( $html, 'id="rlan-title"', $section );
+		$this->assertGreaterThan( $section, $name );
+		$this->assertLessThan( strpos( $html, 'Plays on', $section ), $name );
+	}
+
+	public function test_the_type_is_only_kept() {
+		$this->assertSame( '<input type="hidden" id="rlan-type" name="rule[type]" value="image">', Relevant_Animations_Fields::type( 'image' ) );
 	}
 }

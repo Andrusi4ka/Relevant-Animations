@@ -53,43 +53,6 @@
 	font-size: 11px;
 }
 
-/* On / off: a switch (a tile's button; the click turns the element). */
-.rlan-switch {
-	position: relative;
-	display: inline-block;
-	width: 36px;
-	height: 20px;
-	border-radius: 10px;
-	background: #c3c4c7;
-	vertical-align: middle;
-	transition: background 0.15s;
-}
-
-.rlan-switch::after {
-	content: "";
-	position: absolute;
-	top: 3px;
-	left: 3px;
-	width: 14px;
-	height: 14px;
-	border-radius: 50%;
-	background: #fff;
-	transition: left 0.15s;
-}
-
-.rlan-switch[aria-checked="true"] {
-	background: var(--rlan-accent);
-}
-
-.rlan-switch[aria-checked="true"]::after {
-	left: 19px;
-}
-
-.rlan-switch:focus-visible {
-	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rlan-accent);
-	outline: none;
-}
-
 .rlan-unit {
 	color: #50575e;
 }

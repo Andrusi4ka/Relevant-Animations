@@ -80,7 +80,7 @@ class Test_Relevant_Animations_Text extends Relevant_Animations_TestCase {
 		$this->log_in( 'administrator' );
 		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
-		$this->assertStringContainsString( 'data-type="text" aria-pressed', $html );
+		$this->assertStringContainsString( 'class="rlan-add-modal__type" data-type="text"', $html );
 		$this->assertStringContainsString( 'data-rlan-show="type=text"', $html );
 		$this->assertStringContainsString( 'data-rlan-hide="animation=parallax typewriter"', $html );
 	}

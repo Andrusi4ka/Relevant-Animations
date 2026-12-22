@@ -92,19 +92,12 @@ class Relevant_Animations_Rules_Page {
 		foreach ( array_keys( Relevant_Animations_Schema::types() ) as $type ) {
 			$animations[ $type ] = Relevant_Animations_Schema::animations( $type );
 		}
-		$devices = array();
-		foreach ( Relevant_Animations_Schema::devices() as $key => $device ) {
-			$devices[ $key ] = $device[0];
-		}
 		return array(
-			'rules'       => $rules,
-			'defaults'    => Relevant_Animations_Schema::defaults(),
-			'types'       => Relevant_Animations_Schema::types(),
-			'icons'       => self::ICONS,
-			'animations'  => $animations,
-			'devices'     => $devices,
-			'deviceIcons' => Relevant_Animations_Preview::ICONS,
-			'texts'       => self::texts(),
+			'rules'      => $rules,
+			'defaults'   => Relevant_Animations_Schema::defaults(),
+			'types'      => Relevant_Animations_Schema::types(),
+			'animations' => $animations,
+			'texts'      => self::texts(),
 		);
 	}
 
@@ -115,8 +108,11 @@ class Relevant_Animations_Rules_Page {
 		return array(
 			'noSelector' => __( 'No selector yet', 'relevant-animations' ),
 			'remove'     => __( 'Delete this element? It is gone once you update.', 'relevant-animations' ),
-			/* translators: %s: the element's name or selector. */
-			'turn'       => __( 'On or off: %s', 'relevant-animations' ),
+			// On a tile, when it plays on no device.
+			'off'        => __( 'Off', 'relevant-animations' ),
+			// On a tile: what its selector finds (the words of "Pick on the page").
+			'one'        => __( 'Only this one', 'relevant-animations' ),
+			'all'        => __( 'All like it', 'relevant-animations' ),
 			/* translators: %s: the element's name or selector. */
 			'delete'     => __( 'Delete: %s', 'relevant-animations' ),
 			/* translators: %s: the element's name or selector. */
@@ -157,7 +153,6 @@ class Relevant_Animations_Rules_Page {
 				'badSelector' => __( 'This is not a selector the browser understands.', 'relevant-animations' ),
 				'notAllowed'  => __( 'A selector may not have < { } ; @ or \\ in it.', 'relevant-animations' ),
 				'noSelector'  => __( 'Type the selector of the elements to animate, or pick one on the page.', 'relevant-animations' ),
-				'noDevice'    => __( 'Tick at least one device, or the animation plays nowhere.', 'relevant-animations' ),
 			)
 		);
 		relevant_animations_enqueue_style( 'editor' );

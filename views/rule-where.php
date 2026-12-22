@@ -1,6 +1,6 @@
 <?php
 /**
- * Section Where: the pages and the devices it plays on.
+ * Section Where: the pages it plays on (its devices: section Element).
  *
  * @package Relevant_Animations
  *
@@ -20,16 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="rlan-row__field">
 			<?php echo Relevant_Animations_Pages_Field::render( $rule['pages'] ); ?>
 			<p class="description"><?php esc_html_e( 'All of the site: every page, post and archive. Or only the pages ticked.', 'relevant-animations' ); ?></p>
-		</div>
-	</div>
-</div>
-<div class="rlan-card">
-	<h3 class="rlan-card__title"><?php esc_html_e( 'Devices', 'relevant-animations' ); ?></h3>
-	<div class="rlan-row">
-		<div class="rlan-row__field">
-			<?php echo Relevant_Animations_Fields::devices( $rule['devices'] ); ?>
-			<p class="rlan-field-error" id="rlan-devices-error" role="alert" hidden></p>
-			<p class="description"><?php esc_html_e( 'By the width of the window: phones up to 767 px, tablets up to 1024 px.', 'relevant-animations' ); ?></p>
 		</div>
 	</div>
 </div>

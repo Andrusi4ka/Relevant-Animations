@@ -101,7 +101,8 @@ class Relevant_Animations_Fields {
 	}
 
 	/**
-	 * The devices, a switch each, with the device's icon.
+	 * The devices, a switch each, with the device's icon: where it plays,
+	 * none for off.
 	 *
 	 * @param string[] $value On.
 	 * @return string
@@ -116,25 +117,14 @@ class Relevant_Animations_Fields {
 	}
 
 	/**
-	 * The element type: a button each, over a hidden field that keeps it
-	 * (assets/js/sections.js sets it and says it changed).
+	 * The element type, kept: chosen as it is added (views/add-modal.php),
+	 * shown by its tile's icon.
 	 *
 	 * @param string $value The type.
 	 * @return string
 	 */
-	public static function types( $value ) {
-		$buttons = '';
-		foreach ( Relevant_Animations_Schema::types() as $key => $name ) {
-			$buttons .= sprintf(
-				'<button type="button" class="rlan-segmented__btn" data-type="%1$s" aria-pressed="%2$s"><span class="dashicons %3$s" aria-hidden="true"></span> %4$s</button>',
-				esc_attr( $key ),
-				$key === $value ? 'true' : 'false',
-				esc_attr( Relevant_Animations_Rules_Page::ICONS[ $key ] ),
-				esc_html( $name )
-			);
-		}
-		$hidden = sprintf( '<input type="hidden" id="%1$s" name="%2$s" value="%3$s">', esc_attr( self::id( 'type' ) ), esc_attr( self::name( 'type' ) ), esc_attr( $value ) );
-		return $hidden . '<div class="rlan-segmented rlan-types" role="group" aria-label="' . esc_attr__( 'Element type', 'relevant-animations' ) . '">' . $buttons . '</div>';
+	public static function type( $value ) {
+		return sprintf( '<input type="hidden" id="%1$s" name="%2$s" value="%3$s">', esc_attr( self::id( 'type' ) ), esc_attr( self::name( 'type' ) ), esc_attr( $value ) );
 	}
 
 	/**

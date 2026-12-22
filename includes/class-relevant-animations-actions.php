@@ -32,7 +32,7 @@ class Relevant_Animations_Actions {
 		$bad = 0;
 		foreach ( $items as $index => $item ) {
 			if ( '' === Relevant_Animations_Sanitize::selector( isset( $item[1]['selector'] ) ? $item[1]['selector'] : '' ) ) {
-				// Kept, but off: it would find nothing.
+				// Kept, but off (on no device): it would find nothing.
 				$items[ $index ][1]['enabled'] = false;
 				++$bad;
 			}

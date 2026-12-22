@@ -41,14 +41,16 @@
 	box-shadow: 0 0 0 1px #d63638;
 }
 
-/* The main part: a button over the whole tile but its switch and ×. */
+/* The main part: a button over the whole tile but its handle and actions.
+   Its name, then its type and animation, then one element or all. */
 .rlan-tile__main {
-	display: grid;
-	grid-template-columns: 32px minmax(0, 1fr);
-	grid-template-areas: "type name" "type animation" "type devices";
-	gap: 2px 10px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 3px;
 	width: 100%;
-	padding: 12px 56px 12px 34px;
+	min-height: 82px;
+	padding: 12px 14px 12px 34px;
 	color: #1d2327;
 	font: inherit;
 	text-align: left;
@@ -63,93 +65,101 @@
 	outline: none;
 }
 
-.rlan-tile__type {
-	grid-area: type;
-	align-self: center;
-	width: 32px;
-	height: 32px;
-	color: var(--rlan-accent);
-	font-size: 24px;
-	line-height: 32px;
-	background: #f0f6fc;
-	border-radius: 6px;
-}
-
 .rlan-tile__name {
-	grid-area: name;
 	overflow: hidden;
+	font-size: 14px;
 	font-weight: 600;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.rlan-tile__animation {
-	grid-area: animation;
+.rlan-tile__animation,
+.rlan-tile__scope {
+	overflow: hidden;
 	color: #50575e;
 	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
-.rlan-tile__devices {
-	grid-area: devices;
-	display: flex;
-	gap: 2px;
+.rlan-tile__scope {
 	color: #8c8f94;
 }
 
-.rlan-tile__devices .dashicons {
-	width: 16px;
-	height: 16px;
-	font-size: 16px;
+.rlan-tile__off {
+	margin-left: 6px;
+	padding: 0 6px;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	text-transform: uppercase;
+	background: #f0f0f1;
+	border-radius: 3px;
 }
 
-.rlan-tile.has-problem .rlan-tile__type {
-	color: #d63638;
-	background: #fcf0f1;
-}
-
-.rlan-tile.is-off .rlan-tile__main {
+.rlan-tile.is-off .rlan-tile__name,
+.rlan-tile.is-off .rlan-tile__animation {
 	color: #787c82;
 }
 
-.rlan-tile.is-off .rlan-tile__type {
-	color: #8c8f94;
-	background: #f0f0f1;
+/* Duplicate and Delete: in the top corner, coming in as the tile is
+   pointed at or in focus; always there where nothing points (a phone). */
+.rlan-tile__actions {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	display: flex;
+	gap: 2px;
+	padding: 2px;
+	background: #fff;
+	border-radius: 6px;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+	opacity: 0;
+	translate: 0 -4px;
+	pointer-events: none;
+	transition: opacity 0.15s, translate 0.15s;
 }
 
-.rlan-tile__switch {
-	position: absolute;
-	top: 12px;
-	right: 12px;
-	padding: 0;
-	border: 0;
-	cursor: pointer;
+.rlan-tile:hover .rlan-tile__actions,
+.rlan-tile:focus-within .rlan-tile__actions {
+	opacity: 1;
+	translate: 0 0;
+	pointer-events: auto;
+}
+
+@media (hover: none) {
+	.rlan-tile__actions {
+		opacity: 1;
+		translate: 0 0;
+		pointer-events: auto;
+		box-shadow: none;
+	}
+}
+
+.rlan-tile.is-dragging .rlan-tile__actions {
+	opacity: 0;
 }
 
 .rlan-tile__delete,
 .rlan-tile__duplicate,
 .rlan-tile__handle {
-	position: absolute;
-	bottom: 6px;
-	right: 6px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 26px;
-	height: 26px;
+	width: 28px;
+	height: 28px;
 	padding: 0;
-	color: #8c8f94;
+	color: #50575e;
 	background: none;
 	border: 0;
 	border-radius: 4px;
 	cursor: pointer;
 }
 
-.rlan-tile__duplicate {
-	right: 34px;
-}
-
 .rlan-tile__delete .dashicons,
-.rlan-tile__duplicate .dashicons {
+.rlan-tile__duplicate .dashicons,
+.rlan-tile__handle .dashicons {
 	width: 16px;
 	height: 16px;
 	font-size: 16px;
@@ -173,20 +183,16 @@
 
 /* The handle: down the left side; dragged, the tile follows (tiles-drag.js). */
 .rlan-tile__handle {
+	position: absolute;
 	z-index: 1;
 	top: 6px;
-	right: auto;
+	bottom: 6px;
 	left: 4px;
 	width: 24px;
 	height: auto;
+	color: #8c8f94;
 	cursor: grab;
 	touch-action: none;
-}
-
-.rlan-tile__handle .dashicons {
-	width: 16px;
-	height: 16px;
-	font-size: 16px;
 }
 
 .rlan-tiles.is-sorting,
@@ -199,32 +205,6 @@
 	z-index: 2;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 	pointer-events: none;
-}
-
-/* Its place, on the corner of its icon. */
-.rlan-tile__main {
-	position: relative;
-}
-
-.rlan-tile__number {
-	position: absolute;
-	top: 6px;
-	left: 56px;
-	min-width: 16px;
-	height: 16px;
-	padding: 0 3px;
-	color: #fff;
-	font-size: 10px;
-	font-weight: 600;
-	line-height: 16px;
-	text-align: center;
-	background: #50575e;
-	border-radius: 8px;
-	box-sizing: border-box;
-}
-
-.rlan-tile.is-current .rlan-tile__number {
-	background: var(--rlan-accent);
 }
 
 /* No element yet: a word on them, over "Add element". */
@@ -453,18 +433,19 @@
 	}
 }
 
-/* An element's settings: the menu, the cards of the section open, and the
-   preview, in view while they scroll.
-   Narrower, the preview goes under them; narrower still, the menu is a row
-   over the cards. */
+/* An element's settings, as in Relevant Slider, the preview in half the box,
+   but a narrower menu: the menu, the cards of the section open (3 : 5) and the
+   preview, in view while they scroll. Narrower, the menu and the cards
+   take the width (3 : 5), the preview under them; narrower still, one column, the
+   menu a row over the cards. */
 .rlan-settings {
 	padding-top: 12px;
 }
 
 .rlan-settings__layout {
 	display: grid;
-	grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
-	gap: 20px;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 8fr);
+	gap: 16px;
 	align-items: start;
 }
 
@@ -498,7 +479,7 @@
 
 @container (max-width: 1000px) {
 	.rlan-settings__layout {
-		grid-template-columns: 170px minmax(0, 1fr);
+		grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
 	}
 
 	.rlan-edit__preview {
@@ -507,7 +488,7 @@
 	}
 }
 
-@container (max-width: 640px) {
+@container (max-width: 560px) {
 	.rlan-settings__layout {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -593,6 +574,12 @@
 	font-size: 14px;
 }
 
+/* The name, the first card: its label is the card's title. */
+.rlan-card--name .rlan-row__label {
+	font-size: 14px;
+	font-weight: 600;
+}
+
 .rlan-card__note {
 	margin: 0;
 	color: #50575e;
@@ -621,30 +608,26 @@
 	width: 100%;
 }
 
+/* The selector, and "Pick on the page" beside it, or under it in a narrow
+   card (the field keeps room to read the selector). */
 .rlan-selector {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 6px;
 }
 
 .rlan-selector input {
-	flex: 1;
+	flex: 1 1 160px;
 	min-width: 0;
+}
+
+.rlan-selector #rlan-pick {
+	margin-left: 0;
 }
 
 /* The animation: the list as wide as its card. */
 #rlan-animation {
 	width: 100%;
-}
-
-.rlan-edit .rlan-types {
-	display: inline-flex;
-	margin-left: 0;
-	background: #fff;
-}
-
-.rlan-types .rlan-segmented__btn {
-	gap: 4px;
-	padding: 4px 10px;
 }
 
 /* A switch: the box underneath, drawn as the tiles' switch. */

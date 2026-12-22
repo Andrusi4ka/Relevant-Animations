@@ -92,7 +92,7 @@ class Test_Relevant_Animations_Images extends Relevant_Animations_TestCase {
 		$this->log_in( 'administrator' );
 		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
-		$this->assertStringContainsString( 'data-type="image" aria-pressed', $html );
+		$this->assertStringContainsString( 'class="rlan-add-modal__type" data-type="image"', $html );
 		$this->assertMatchesRegularExpression( '/data-rlan-animations="[^"]*&quot;parallax&quot;/', $html );
 		$this->assertStringContainsString( 'data-rlan-show="animation=zoom-in zoom-frame ken-burns parallax"', $html );
 		$this->assertStringContainsString( 'data-rlan-hide="animation=parallax"', $html );
