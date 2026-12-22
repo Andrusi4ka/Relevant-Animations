@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+/* Three things come in one after another, as the plugin animates a page: a
+   title slides up, a picture opens like a curtain, a block moves in from the
+   side; they stay a moment, fade and start again (4 s). No motion for
+   "reduce motion": then it stands as drawn (all three in place). */
+.title, .pic, .block { animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+.title { animation-name: up; }
+.pic { animation-name: open; }
+.block { animation-name: side; }
+@keyframes up {
+  0%, 5% { opacity: 0; transform: translateY(8px); }
+  22%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes open {
+  0%, 22% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  45%, 85% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes side {
+  0%, 42% { opacity: 0; transform: translateX(-10px); }
+  62%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title, .pic, .block { animation: none; }
+}
+</style>
+<rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+<g class="title"><rect x="12" y="11" width="40" height="6" rx="3" fill="#fbbf24"/></g>
+<g class="pic"><rect x="12" y="22" width="40" height="18" rx="3" fill="#818cf8"/><path d="M15 37l9-9 7 6 5-4 13 7z" fill="#c7d2fe"/><circle cx="44" cy="27" r="2.5" fill="#fbbf24"/></g>
+<g class="block"><rect x="12" y="45" width="24" height="8" rx="2.5" fill="#e0e7ff"/><rect x="39" y="45" width="13" height="8" rx="2.5" fill="#a5b4fc"/></g>
+</svg>

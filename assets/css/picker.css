@@ -1,0 +1,32 @@
+/*
+ * Relevant Animations: picking an element on a page of the site, in the rule
+ * form's window (assets/js/picker.js). Only on a page opened for picking.
+ */
+html.rlan-picking,
+html.rlan-picking * {
+	cursor: crosshair !important;
+}
+
+.rlan-picker-hover,
+.rlan-picker-match {
+	position: fixed;
+	z-index: 2147483646;
+	box-sizing: border-box;
+	pointer-events: none;
+	border-radius: 2px;
+}
+
+.rlan-picker-hover {
+	border: 2px solid #2271b1;
+	background: rgba(34, 113, 177, 0.12);
+}
+
+.rlan-picker-match {
+	border: 2px dashed #d63638;
+	background: rgba(214, 54, 56, 0.08);
+}
+
+.rlan-picker-hover[hidden],
+.rlan-picker-match[hidden] {
+	display: none;
+}

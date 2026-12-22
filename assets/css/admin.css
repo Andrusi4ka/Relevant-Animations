@@ -1,0 +1,445 @@
+/* Relevant Animations: the plugin's admin pages (Rules, Settings). */
+
+/* Rules: no rules yet. */
+.rlan-rules__empty {
+	max-width: 720px;
+	margin-top: 16px;
+	padding: 32px 24px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	color: #50575e;
+	text-align: center;
+}
+
+.rlan-rules__empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* Settings: the roles with access. */
+.rlan-settings__roles {
+	max-width: 520px;
+}
+
+.rlan-settings__roles th[scope="row"] {
+	font-weight: 400;
+}
+
+.rlan-settings__check {
+	width: 90px;
+	text-align: center !important;
+}
+
+/* Administrators: always, their box greyed. */
+.rlan-settings__always {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+}
+
+/* Rules: the list. */
+.rlan-rules__empty p + p {
+	margin-top: 16px;
+}
+
+.rlan-rules__table {
+	max-width: 1100px;
+	margin-top: 16px;
+}
+
+.rlan-rules__selector {
+	display: inline-block;
+	margin-left: 6px;
+	font-size: 12px;
+}
+
+.rlan-rules__warn {
+	margin-left: 6px;
+	color: #b32d2e;
+}
+
+.rlan-rules__table tr.is-off td {
+	color: #787c82;
+}
+
+.rlan-rules__state {
+	width: 70px;
+	text-align: center !important;
+}
+
+/* On / off: a switch that is a link (the click turns the rule). */
+.rlan-switch {
+	position: relative;
+	display: inline-block;
+	width: 36px;
+	height: 20px;
+	border-radius: 10px;
+	background: #c3c4c7;
+	vertical-align: middle;
+	transition: background 0.15s;
+}
+
+.rlan-switch::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s;
+}
+
+.rlan-switch[aria-checked="true"] {
+	background: var(--wp-admin-theme-color, #2271b1);
+}
+
+.rlan-switch[aria-checked="true"]::after {
+	left: 19px;
+}
+
+.rlan-switch:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #2271b1);
+	outline: none;
+}
+
+/* A rule's form. */
+.rlan-edit h2 {
+	margin-top: 28px;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}
+
+.rlan-edit h2:first-of-type {
+	border-top: 0;
+}
+
+.rlan-edit .form-table tr[hidden] {
+	display: none;
+}
+
+.rlan-unit {
+	color: #50575e;
+}
+
+.rlan-field-error {
+	margin: 6px 0 0;
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.rlan-field-error[hidden] {
+	display: none;
+}
+
+.rlan-devices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+}
+
+.rlan-edit__delete {
+	margin-left: 16px;
+	color: #b32d2e;
+	vertical-align: middle;
+}
+
+.rlan-edit__delete:hover,
+.rlan-edit__delete:focus {
+	color: #8a2424;
+}
+
+/* A rule's Pages: the drop-down with boxes. */
+.rlan-pages {
+	position: relative;
+	max-width: 25em;
+}
+
+.rlan-pages__toggle {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-height: 30px;
+	padding: 0 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	color: #2c3338;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.rlan-pages__toggle::after {
+	content: "\f140";
+	margin-left: auto;
+	font: normal 20px/1 dashicons;
+	color: #50575e;
+}
+
+.rlan-pages__toggle:focus-visible,
+.rlan-pages__toggle[aria-expanded="true"] {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+	outline: none;
+}
+
+.rlan-pages__summary {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rlan-pages__panel {
+	position: absolute;
+	top: calc(100% + 4px);
+	right: 0;
+	left: 0;
+	z-index: 30;
+	padding: 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.rlan-pages__panel[hidden],
+.rlan-pages__item[hidden],
+.rlan-pages__none[hidden] {
+	display: none;
+}
+
+.rlan-pages__search {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.rlan-pages__list {
+	max-height: 260px;
+	margin: 0;
+	overflow-y: auto;
+}
+
+.rlan-pages__item {
+	margin: 0;
+}
+
+.rlan-pages__item label,
+label.rlan-pages__item {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 5px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.rlan-pages__item label:hover,
+label.rlan-pages__item:hover {
+	background: #f0f6fc;
+}
+
+.rlan-pages__item input {
+	margin-top: 1px;
+}
+
+.rlan-pages__item--all {
+	margin-bottom: 4px;
+	border-bottom: 1px solid #f0f0f1;
+	font-weight: 600;
+}
+
+.rlan-pages__none {
+	margin: 6px 8px;
+	color: #50575e;
+}
+
+/* A rule's preview (views/rule-preview.php). */
+
+.rlan-preview {
+	max-width: 760px;
+}
+
+.rlan-preview__stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 300px;
+	padding: 24px;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.rlan-preview__sample[hidden] {
+	display: none;
+}
+
+.rlan-preview__sample {
+	width: 100%;
+	max-width: 520px;
+}
+
+.rlan-preview__heading {
+	margin: 0 0 12px;
+	font-size: 28px;
+	line-height: 1.25;
+}
+
+.rlan-preview__text {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.rlan-preview__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+.rlan-preview__cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+
+.rlan-preview__card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 140px;
+	padding: 18px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 6px;
+}
+
+.rlan-preview__bar {
+	display: block;
+	height: 12px;
+	background: #2271b1;
+	border-radius: 6px;
+	opacity: 0.55;
+}
+
+.rlan-preview__bar--short {
+	width: 60%;
+	opacity: 0.3;
+}
+
+.rlan-preview__actions .description {
+	margin-left: 8px;
+}
+
+.rlan-preview__actions .description[hidden],
+#rlan-preview-calm[hidden] {
+	display: none;
+}
+
+/* Picking an element (views/picker-modal.php). */
+
+#rlan-pick {
+	margin-left: 4px;
+	vertical-align: top;
+}
+
+#rlan-pick[hidden] {
+	display: none;
+}
+
+.rlan-picker {
+	width: min(1280px, 94vw);
+	height: 90vh;
+	max-height: 90vh;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.rlan-picker[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.rlan-picker::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.rlan-picker__head,
+.rlan-picker__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	padding: 10px 16px;
+	background: #f6f7f7;
+}
+
+.rlan-picker__head {
+	border-bottom: 1px solid #dcdcde;
+}
+
+.rlan-picker__foot {
+	border-top: 1px solid #dcdcde;
+}
+
+.rlan-edit .rlan-picker__title {
+	margin: 0;
+	font-size: 16px;
+}
+
+.rlan-picker__page {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.rlan-picker__close {
+	margin-left: auto !important;
+	font-size: 26px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.rlan-picker__frame {
+	flex: 1;
+	width: 100%;
+	border: 0;
+	background: #fff;
+}
+
+.rlan-picker__mode {
+	display: flex;
+	gap: 12px;
+}
+
+.rlan-picker__count {
+	color: #50575e;
+}
+
+.rlan-picker__buttons {
+	display: flex;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.rlan-picker__theme {
+	flex-basis: 100%;
+	margin: 0;
+	padding: 6px 10px;
+	background: #fcf9e8;
+	border-left: 4px solid #dba617;
+}
+
+.rlan-picker__theme[hidden] {
+	display: none;
+}

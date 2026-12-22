@@ -1,0 +1,184 @@
+/*
+ * Relevant Animations on the site. assets/js/animate.js puts data-rlan="<animation>"
+ * on an element (with its timing in --rlan-* variables) and later the class
+ * rlan-in: the element goes from its start, below, to where it belongs.
+ *
+ * The moves use translate, scale and rotate, not transform, so whatever
+ * transform the theme gives the element stays as it is. data-rlan-fade: it
+ * starts unseen (Relevant_Animations_Behaviour). The zooms inside the frame
+ * cut what would stick out with clip-path (--rlan-inset, from the script).
+ */
+[data-rlan] {
+	transition-property: opacity, translate, scale, rotate, clip-path, filter;
+	transition-duration: var(--rlan-duration, 700ms);
+	transition-timing-function: var(--rlan-easing, ease-out);
+	transition-delay: var(--rlan-delay, 0ms);
+}
+
+[data-rlan-fade]:not(.rlan-in) {
+	opacity: 0;
+}
+
+/* Blocks. */
+
+[data-rlan="from-below"]:not(.rlan-in) {
+	translate: 0 var(--rlan-distance, 40px);
+}
+
+[data-rlan="from-above"]:not(.rlan-in) {
+	translate: 0 calc(-1 * var(--rlan-distance, 40px));
+}
+
+[data-rlan="from-left"]:not(.rlan-in) {
+	translate: calc(-1 * var(--rlan-distance, 40px)) 0;
+}
+
+[data-rlan="from-right"]:not(.rlan-in) {
+	translate: var(--rlan-distance, 40px) 0;
+}
+
+[data-rlan="grow"]:not(.rlan-in) {
+	scale: 0.85;
+}
+
+[data-rlan="shrink"]:not(.rlan-in) {
+	scale: 1.15;
+}
+
+/* The flips swing from an edge, as a card turned over. */
+[data-rlan="flip-down"] {
+	transform-origin: top center;
+}
+
+[data-rlan="flip-down"]:not(.rlan-in) {
+	rotate: x 80deg;
+}
+
+[data-rlan="flip-side"]:not(.rlan-in) {
+	rotate: y 80deg;
+}
+
+[data-rlan="turn"]:not(.rlan-in) {
+	rotate: -8deg;
+	scale: 0.96;
+}
+
+/* Images. */
+[data-rlan="zoom-in"]:not(.rlan-in) {
+	scale: calc(1 - var(--rlan-strength, 0.15));
+}
+
+[data-rlan="zoom-frame"],
+[data-rlan^="reveal-"] {
+	clip-path: inset(0 0 0 0);
+}
+
+[data-rlan="zoom-frame"]:not(.rlan-in) {
+	scale: calc(1 + var(--rlan-strength, 0.15));
+	clip-path: inset(var(--rlan-inset, 6.5%));
+}
+
+[data-rlan="reveal-right"]:not(.rlan-in) {
+	clip-path: inset(0 100% 0 0);
+}
+
+[data-rlan="reveal-left"]:not(.rlan-in) {
+	clip-path: inset(0 0 0 100%);
+}
+
+[data-rlan="reveal-down"]:not(.rlan-in) {
+	clip-path: inset(0 0 100% 0);
+}
+
+[data-rlan="reveal-up"]:not(.rlan-in) {
+	clip-path: inset(100% 0 0 0);
+}
+
+[data-rlan="focus"]:not(.rlan-in) {
+	filter: blur(12px);
+}
+
+[data-rlan="color"]:not(.rlan-in) {
+	filter: grayscale(1);
+}
+
+/* Ken Burns: from the picture as it is to a closer look, kept. */
+[data-rlan="ken-burns"] {
+	clip-path: inset(0 0 0 0);
+}
+
+[data-rlan="ken-burns"].rlan-in {
+	scale: calc(1 + var(--rlan-strength, 0.15));
+	clip-path: inset(var(--rlan-inset, 6.5%));
+}
+
+/* Parallax: moved by the script at every scroll, so no transition. */
+[data-rlan="parallax"] {
+	transition: none;
+}
+/*
+ * Text, cut by assets/js/text.js: a span per word (.rlan-word), per piece
+ * that moves (.rlan-piece). Each piece waits its number (--rlan-i) × "One
+ * after another" (--rlan-stagger). A word never breaks across two lines.
+ */
+.rlan-word {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.rlan-piece {
+	display: inline-block;
+	transition-property: opacity, translate, filter;
+	transition-duration: var(--rlan-duration, 700ms);
+	transition-timing-function: var(--rlan-easing, ease-out);
+	transition-delay: calc(var(--rlan-delay, 0ms) + var(--rlan-i, 0) * var(--rlan-stagger, 0ms));
+}
+
+[data-rlan="words"]:not(.rlan-in) .rlan-piece,
+[data-rlan="letters"]:not(.rlan-in) .rlan-piece {
+	opacity: 0;
+	translate: 0 0.4em;
+}
+
+[data-rlan="blur"]:not(.rlan-in) .rlan-piece {
+	opacity: 0;
+	filter: blur(8px);
+}
+
+/* Typewriter: each letter shows at once, on its turn. */
+[data-rlan="typewriter"] .rlan-piece {
+	transition-property: opacity;
+	transition-duration: 1ms;
+	transition-timing-function: linear;
+}
+
+[data-rlan="typewriter"]:not(.rlan-in) .rlan-piece {
+	opacity: 0;
+}
+
+/* Lines: each word rises from under its own line; clip-path, not overflow, keeps the text on its baseline. */
+.rlan-mask {
+	clip-path: inset(-0.5em -0.3em 0 -0.3em);
+}
+
+[data-rlan="lines"]:not(.rlan-in) .rlan-piece {
+	translate: 0 105%;
+}
+
+/* Underline: drawn from the left, line after line. */
+.rlan-underline {
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% max(2px, 0.08em);
+	transition: background-size var(--rlan-duration, 700ms) var(--rlan-easing, ease-out) var(--rlan-delay, 0ms);
+}
+
+[data-rlan="underline"].rlan-in .rlan-underline {
+	background-size: 100% max(2px, 0.08em);
+}
+
+/* Counter: digits of one width, so the text does not shake as they change. */
+[data-rlan="counter"] {
+	font-variant-numeric: tabular-nums;
+}

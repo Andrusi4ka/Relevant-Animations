@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270">
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#2f5d8a"/>
+			<stop offset="0.6" stop-color="#e9906b"/>
+			<stop offset="1" stop-color="#f6c98a"/>
+		</linearGradient>
+		<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#3a6f8f"/>
+			<stop offset="1" stop-color="#1d3a52"/>
+		</linearGradient>
+	</defs>
+	<rect width="480" height="270" fill="url(#sky)"/>
+	<circle cx="330" cy="150" r="34" fill="#fff1c9"/>
+	<path d="M0 178 L70 112 L118 150 L182 82 L256 160 L312 126 L380 172 L432 120 L480 150 L480 270 L0 270 Z" fill="#4b3d5c"/>
+	<path d="M182 82 L204 103 L190 101 L176 112 L168 96 Z" fill="#f2eef5"/>
+	<path d="M0 206 L92 160 L170 194 L262 150 L352 196 L430 168 L480 186 L480 270 L0 270 Z" fill="#2d2f45"/>
+	<rect y="218" width="480" height="52" fill="url(#lake)"/>
+	<rect x="290" y="226" width="80" height="3" rx="1.5" fill="#fff1c9" opacity="0.7"/>
+	<rect x="304" y="236" width="52" height="3" rx="1.5" fill="#fff1c9" opacity="0.5"/>
+	<rect x="316" y="246" width="28" height="3" rx="1.5" fill="#fff1c9" opacity="0.35"/>
+</svg>
