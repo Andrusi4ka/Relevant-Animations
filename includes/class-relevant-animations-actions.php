@@ -1,8 +1,8 @@
 <?php
 /**
- * What the Rules pages send (admin-post.php): save a rule, delete one, turn
- * one on or off. Each with its nonce and for the roles with access only;
- * then back to the list (or the rule) with a notice from a fixed list.
+ * What the Animations editor sends (admin-post.php): all its elements at
+ * once, as JSON (its "Update"). With its nonce and for the roles with access
+ * only; then back to the editor with a notice from a fixed list.
  *
  * @package Relevant_Animations
  */
@@ -13,78 +13,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Relevant_Animations_Actions {
 
-	const SAVE   = 'relevant_animations_save';
-	const DELETE = 'relevant_animations_delete';
-	const TURN   = 'relevant_animations_turn';
+	const SAVE = 'relevant_animations_save';
+
+	// More than this many elements at once is not an editor's: nothing is saved.
+	const MAX_RULES = 500;
 
 	public static function init() {
 		add_action( 'admin_post_' . self::SAVE, array( __CLASS__, 'save' ) );
-		add_action( 'admin_post_' . self::DELETE, array( __CLASS__, 'delete' ) );
-		add_action( 'admin_post_' . self::TURN, array( __CLASS__, 'turn' ) );
-	}
-
-	/**
-	 * The link that deletes a rule or turns it on or off (with its nonce).
-	 *
-	 * @param string $action self::DELETE or self::TURN.
-	 * @param string $id     Rule id.
-	 * @return string
-	 */
-	public static function url( $action, $id ) {
-		$url = add_query_arg(
-			array(
-				'action' => $action,
-				'rule'   => $id,
-			),
-			admin_url( 'admin-post.php' )
-		);
-		return wp_nonce_url( $url, $action . '_' . $id );
 	}
 
 	public static function save() {
 		check_admin_referer( self::SAVE );
 		self::allowed();
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked above.
-		$id   = isset( $_POST['rule_id'] ) ? sanitize_key( wp_unslash( $_POST['rule_id'] ) ) : '';
-		$raw  = isset( $_POST['rule'] ) && is_array( $_POST['rule'] ) ? wp_unslash( $_POST['rule'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Relevant_Animations_Sanitize::rule().
-		$rule = Relevant_Animations_Sanitize::rule( $raw );
-		// phpcs:enable
-		$notice = 'saved';
-		if ( '' === $rule['selector'] ) {
-			// Kept, so nothing typed is lost, but off: it would find nothing.
-			$rule['enabled'] = false;
-			$notice          = 'bad-selector';
+		$items = self::posted();
+		if ( null === $items ) {
+			self::back( 'not-saved' );
 		}
-		$id = Relevant_Animations_Rules::save( $id, $rule );
-		self::back( $notice, $id );
-	}
-
-	public static function delete() {
-		$id = self::rule_id();
-		check_admin_referer( self::DELETE . '_' . $id );
-		self::allowed();
-		self::back( Relevant_Animations_Rules::delete( $id ) ? 'deleted' : 'missing' );
-	}
-
-	public static function turn() {
-		$id = self::rule_id();
-		check_admin_referer( self::TURN . '_' . $id );
-		self::allowed();
-		$rule = Relevant_Animations_Rules::get( $id );
-		if ( null === $rule ) {
-			self::back( 'missing' );
+		$bad = 0;
+		foreach ( $items as $index => $item ) {
+			if ( '' === Relevant_Animations_Sanitize::selector( isset( $item[1]['selector'] ) ? $item[1]['selector'] : '' ) ) {
+				// Kept, but off: it would find nothing.
+				$items[ $index ][1]['enabled'] = false;
+				++$bad;
+			}
 		}
-		Relevant_Animations_Rules::switch_to( $id, ! $rule['enabled'] );
-		self::back( $rule['enabled'] ? 'off' : 'on' );
+		Relevant_Animations_Rules::replace( $items );
+		self::back( $bad ? 'bad-selector' : 'saved' );
 	}
 
 	/**
-	 * @return string The rule id of the link, or ''.
+	 * The elements sent: [ id, fields ] each, in their order.
+	 *
+	 * @return array[]|null Null when it is not the editor's list.
 	 */
-	private static function rule_id() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked by the caller with this id.
-		$id = isset( $_GET['rule'] ) ? sanitize_key( wp_unslash( $_GET['rule'] ) ) : '';
-		return Relevant_Animations_Rules::is_id( $id ) ? $id : '';
+	public static function posted() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the nonce is checked by save(); each rule is cleaned by Relevant_Animations_Rules::replace().
+		$json = isset( $_POST['rules'] ) && is_string( $_POST['rules'] ) ? wp_unslash( $_POST['rules'] ) : '';
+		$list = json_decode( $json, true );
+		if ( ! is_array( $list ) || count( $list ) > self::MAX_RULES ) {
+			return null;
+		}
+		$items = array();
+		foreach ( $list as $rule ) {
+			if ( is_array( $rule ) ) {
+				$items[] = array( isset( $rule['id'] ) && is_string( $rule['id'] ) ? $rule['id'] : '', $rule );
+			}
+		}
+		return $items;
 	}
 
 	// Stops here those without access.
@@ -95,19 +70,15 @@ class Relevant_Animations_Actions {
 	}
 
 	/**
-	 * Back to the list, or to the rule when it has a selector to fix.
+	 * Back to the editor.
 	 *
 	 * @param string $notice A key of Relevant_Animations_Rules_Page::notices().
-	 * @param string $id     The rule saved.
 	 */
-	private static function back( $notice, $id = '' ) {
+	private static function back( $notice ) {
 		$args = array(
 			'page'        => Relevant_Animations_Menu::SLUG,
 			'rlan_notice' => $notice,
 		);
-		if ( 'bad-selector' === $notice ) {
-			$args['rule'] = $id;
-		}
 		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) );
 		exit;
 	}

@@ -55,17 +55,24 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
   межі, списки анімацій — одне місце для всього), `behaviour` (як поводиться
   кожна анімація: kind enter / keep / scroll, fades, uses, старт у head), `sanitize` (очищення
   правила й селектора), `rules` (опція `relevant_animations_rules`, id =>
-  правило, autoload), `actions` (admin-post: save / delete / turn, nonce +
-  доступ), `rules-page` (список і форма, `?rule=<id>|new`), `fields` і
+  правило, autoload), `actions` (admin-post: save — усі елементи редактора JSON-ом, nonce +
+  доступ; `Rules::replace()`), `rules-page` (сторінка-редактор «Elements»:
+  плитки + налаштування вибраного, дані для `editor.js`), `fields` і
   `pages-field` (поля форми); сайт: `frontend` (які правила тут, файли,
   конфіг, клас `rlan-js` у head), `head-css` (CSS, що ховає елементи до
   старту скрипта), `theme` (що анімує сама тема — Woodmart, WPBakery;
-  правило їх пропускає або анімує все одно); форма: `preview` (файли й дані прев'ю), `picker` (вибір
+  правило їх пропускає або анімує все одно); форма: `preview` (прев'ю праворуч: сторінка-зразок
+  `views/preview-frame.php` в iframe у розмірі пристрою, малюнки
+  `assets/images/devices/`), `picker` (вибір
   кліком: сторінка сайту з `?rlan_pick=<nonce>` в iframe).
   Помічники — `includes/functions.php` (`relevant_animations_view()`,
   `…_enqueue_style()`, `…_enqueue_script()`).
-- Розмітка сторінок — `views/*.php` (форма правила: `rule-edit` + частини
-  `rule-elements`, `rule-animation`, `rule-start`, `rule-where`; рядок із
+- Розмітка сторінок — `views/*.php` (редактор: `editor` + `editor-elements`
+  (плитки, «Add element») + `editor-settings` (картка `rule-main`, меню й
+  розділи `rule-element`, `rule-motion`, `rule-timing`, `rule-start`,
+  `rule-where` — картки; `rule-preview`), бічна `rule-save`; плитки й обмін
+  полями з вибраним елементом — `editor.js`, перетягування плиток —
+  `tiles-drag.js`, меню розділів — `sections.js`; рядок із
   `data-rlan-when` / `data-rlan-values` показує `rule-edit.js`); стилі й скрипти — `assets/`.
 - Сайт: `assets/js/animate.js` + `assets/css/animate.css`, без бібліотек.
   Елемент отримує `data-rlan="<анімація>"` і змінні `--rlan-*`, потім клас

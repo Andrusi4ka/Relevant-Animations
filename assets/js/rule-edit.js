@@ -10,6 +10,9 @@
  *   (the same characters as Relevant_Animations_Sanitize::selector()), or
  *   what the browser cannot read, is said under the field and stops saving.
  * - With no device ticked, saving stops too.
+ * - The Save box's arrow folds it, as WordPress's boxes.
+ * - window.relevantAnimationsForm: for the editor (assets/js/editor.js),
+ *   which fills these fields with the element chosen and checks them all.
  */
 ( function () {
 	'use strict';
@@ -94,6 +97,31 @@
 		return ticked;
 	}
 
+	function foldable( box ) {
+		var button = box.querySelector( '.handlediv' );
+		button.addEventListener( 'click', function () {
+			var open = box.classList.toggle( 'closed' ) === false;
+			button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		} );
+	}
+
+	window.relevantAnimationsForm = {
+		// The fields filled with another element: its list of animations, its rows, its checks.
+		refresh: function ( animation ) {
+			fillAnimations();
+			if ( animation ) {
+				field( 'animation' ).value = animation;
+			}
+			showRows();
+			checkSelector();
+			checkDevices();
+		},
+		// What is wrong with a selector, '' when nothing; an empty one too.
+		problem: function ( value ) {
+			return String( value || '' ).trim() ? selectorProblem( value ) : texts.noSelector;
+		}
+	};
+
 	document.addEventListener( 'DOMContentLoaded', function () {
 		var form = document.querySelector( '.rlan-edit__form' );
 		if ( ! form ) {
@@ -101,16 +129,11 @@
 		}
 		field( 'type' ).addEventListener( 'change', fillAnimations );
 		form.addEventListener( 'change', showRows );
+		if ( document.getElementById( 'rlan-save' ) ) {
+			foldable( document.getElementById( 'rlan-save' ) );
+		}
 		field( 'selector' ).addEventListener( 'input', checkSelector );
 		field( 'devices' ).addEventListener( 'change', checkDevices );
-		form.addEventListener( 'submit', function ( event ) {
-			var good = checkSelector() & checkDevices();
-			if ( ! good ) {
-				event.preventDefault();
-				event.stopImmediatePropagation();
-			}
-		} );
 		showRows();
-		checkSelector();
 	} );
 }() );

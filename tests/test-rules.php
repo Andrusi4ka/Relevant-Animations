@@ -23,13 +23,38 @@ class Test_Relevant_Animations_Rules extends Relevant_Animations_TestCase {
 		$this->assertSame( 'h3', Relevant_Animations_Rules::get( $second )['selector'] );
 	}
 
-	public function test_turned_off_and_on() {
-		$id = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
-		$this->assertTrue( Relevant_Animations_Rules::switch_to( $id, false ) );
-		$this->assertFalse( Relevant_Animations_Rules::get( $id )['enabled'] );
-		Relevant_Animations_Rules::switch_to( $id, true );
-		$this->assertTrue( Relevant_Animations_Rules::get( $id )['enabled'] );
-		$this->assertFalse( Relevant_Animations_Rules::switch_to( 'nosuch00', true ) );
+	public function test_replaced_in_order_keeping_ids_and_times() {
+		$one = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		$two = Relevant_Animations_Rules::save( '', $this->rule( 'h3' ) );
+		$this->set_saved( $one, 5 );
+		$this->set_saved( $two, 5 );
+		$ids = Relevant_Animations_Rules::replace(
+			array(
+				array( $two, array( 'enabled' => false ) + $this->rule( 'h3' ) ),
+				array( $one, $this->rule( 'h2' ) ),
+				array( $one, $this->rule( 'h4' ) ),
+				array( 'nosuch00', $this->rule( 'h5' ) ),
+			)
+		);
+		$this->assertCount( 4, $ids );
+		$this->assertSame( array( $two, $one ), array_slice( $ids, 0, 2 ) );
+		// The same id twice, or an unknown one: a new id.
+		$this->assertNotContains( 'nosuch00', $ids );
+		$this->assertSame( $ids, array_keys( Relevant_Animations_Rules::all() ) );
+		$this->assertSame( 'h4', Relevant_Animations_Rules::get( $ids[2] )['selector'] );
+		// Unchanged: its time kept. Changed: now.
+		$this->assertSame( 5, Relevant_Animations_Rules::get( $one )['saved'] );
+		$this->assertFalse( Relevant_Animations_Rules::get( $two )['enabled'] );
+		$this->assertGreaterThan( 5, Relevant_Animations_Rules::get( $two )['saved'] );
+		// Not in the list: deleted.
+		Relevant_Animations_Rules::replace( array( array( $one, $this->rule( 'h2' ) ) ) );
+		$this->assertSame( array( $one ), array_keys( Relevant_Animations_Rules::all() ) );
+	}
+
+	private function set_saved( $id, $time ) {
+		$stored = get_option( Relevant_Animations_Rules::OPTION );
+		$stored[ $id ]['saved'] = $time;
+		update_option( Relevant_Animations_Rules::OPTION, $stored );
 	}
 
 	public function test_deleted() {

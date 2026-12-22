@@ -1,7 +1,7 @@
 <?php
 /**
- * What the Rules pages send (Relevant_Animations_Actions): only with the
- * nonce and access, and back with a notice.
+ * What the editor sends (Relevant_Animations_Actions): all its elements as
+ * JSON, only with the nonce and access, and back with a notice.
  */
 
 class Test_Relevant_Animations_Actions extends Relevant_Animations_TestCase {
@@ -39,45 +39,82 @@ class Test_Relevant_Animations_Actions extends Relevant_Animations_TestCase {
 		$this->fail( 'No redirect.' );
 	}
 
-	private function post_rule( $rule, $id = '' ) {
+	/**
+	 * Send the editor's list.
+	 *
+	 * @param mixed $rules The elements (each with its id, or none), or a raw string.
+	 */
+	private function post_rules( $rules ) {
 		$_POST = array(
-			'rule_id'  => $id,
-			'rule'     => $rule,
+			'rules'    => wp_slash( is_string( $rules ) ? $rules : wp_json_encode( $rules ) ),
 			'_wpnonce' => wp_create_nonce( Relevant_Animations_Actions::SAVE ),
 		);
 		$_REQUEST = $_POST;
 	}
 
-	public function test_a_rule_is_saved_and_the_list_says_so() {
-		$this->log_in( 'administrator' );
-		$this->post_rule( $this->rule( '.hero h1' ) );
-		$to = $this->run_action( array( 'Relevant_Animations_Actions', 'save' ) );
-		$this->assertStringContainsString( 'rlan_notice=saved', $to );
-		$rules = Relevant_Animations_Rules::all();
-		$this->assertCount( 1, $rules );
-		$this->assertSame( '.hero h1', reset( $rules )['selector'] );
+	private function save() {
+		return $this->run_action( array( 'Relevant_Animations_Actions', 'save' ) );
 	}
 
-	public function test_a_bad_selector_is_saved_off_and_shown_again() {
+	public function test_all_the_elements_are_saved_in_their_order() {
 		$this->log_in( 'administrator' );
-		$this->post_rule( $this->rule( 'h2{}' ) );
-		$to    = $this->run_action( array( 'Relevant_Animations_Actions', 'save' ) );
+		$old  = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		$gone = Relevant_Animations_Rules::save( '', $this->rule( 'h3' ) );
+		$this->post_rules(
+			array(
+				array( 'id' => '' ) + $this->rule( '.hero h1' ),
+				array( 'id' => $old, 'title' => 'It\'s "mine"' ) + $this->rule( 'h2' ),
+			)
+		);
+		$to = $this->save();
+		$this->assertStringContainsString( 'page=relevant-animations', $to );
+		$this->assertStringContainsString( 'rlan_notice=saved', $to );
 		$rules = Relevant_Animations_Rules::all();
-		$this->assertFalse( reset( $rules )['enabled'] );
-		$this->assertStringContainsString( 'rlan_notice=bad-selector', $to );
-		$this->assertStringContainsString( 'rule=' . key( $rules ), $to );
+		$this->assertCount( 2, $rules );
+		$this->assertSame( '.hero h1', reset( $rules )['selector'] );
+		$this->assertSame( 'It\'s "mine"', $rules[ $old ]['title'] );
+		$this->assertArrayNotHasKey( $gone, $rules );
+	}
+
+	public function test_a_bad_selector_is_saved_off() {
+		$this->log_in( 'administrator' );
+		$this->post_rules( array( $this->rule( 'h2{}' ), $this->rule( 'h3' ) ) );
+		$this->assertStringContainsString( 'rlan_notice=bad-selector', $this->save() );
+		$rules = array_values( Relevant_Animations_Rules::all() );
+		$this->assertFalse( $rules[0]['enabled'] );
+		$this->assertTrue( $rules[1]['enabled'] );
+	}
+
+	public function test_no_list_saves_nothing() {
+		$this->log_in( 'administrator' );
+		$id = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		foreach ( array( '', 'not json', '"text"' ) as $sent ) {
+			$this->post_rules( $sent );
+			$this->assertStringContainsString( 'rlan_notice=not-saved', $this->save() );
+		}
+		$this->post_rules( array_fill( 0, Relevant_Animations_Actions::MAX_RULES + 1, $this->rule( 'h2' ) ) );
+		$this->assertStringContainsString( 'rlan_notice=not-saved', $this->save() );
+		$this->assertSame( array( $id ), array_keys( Relevant_Animations_Rules::all() ) );
+	}
+
+	public function test_an_empty_list_deletes_them_all() {
+		$this->log_in( 'administrator' );
+		Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		$this->post_rules( '[]' );
+		$this->assertStringContainsString( 'rlan_notice=saved', $this->save() );
+		$this->assertSame( array(), Relevant_Animations_Rules::all() );
 	}
 
 	public function test_nothing_without_access() {
 		$this->log_in( 'editor' );
-		$this->post_rule( $this->rule( 'h2' ) );
+		$this->post_rules( array( $this->rule( 'h2' ) ) );
 		$this->expectException( 'WPDieException' );
 		Relevant_Animations_Actions::save();
 	}
 
 	public function test_nothing_without_the_nonce() {
 		$this->log_in( 'administrator' );
-		$this->post_rule( $this->rule( 'h2' ) );
+		$this->post_rules( array( $this->rule( 'h2' ) ) );
 		$_REQUEST['_wpnonce'] = 'wrong';
 		$this->expectException( 'WPDieException' );
 		Relevant_Animations_Actions::save();
@@ -86,42 +123,7 @@ class Test_Relevant_Animations_Actions extends Relevant_Animations_TestCase {
 	public function test_a_role_given_access_may_save() {
 		update_option( Relevant_Animations_Roles::OPTION, array( 'editor' ) );
 		$this->log_in( 'editor' );
-		$this->post_rule( $this->rule( 'h2' ) );
-		$this->assertStringContainsString( 'rlan_notice=saved', $this->run_action( array( 'Relevant_Animations_Actions', 'save' ) ) );
-	}
-
-	public function test_turned_and_deleted_by_their_links() {
-		$this->log_in( 'administrator' );
-		$id = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
-
-		$this->follow( Relevant_Animations_Actions::url( Relevant_Animations_Actions::TURN, $id ) );
-		$this->assertStringContainsString( 'rlan_notice=off', $this->run_action( array( 'Relevant_Animations_Actions', 'turn' ) ) );
-		$this->assertFalse( Relevant_Animations_Rules::get( $id )['enabled'] );
-
-		$this->follow( Relevant_Animations_Actions::url( Relevant_Animations_Actions::DELETE, $id ) );
-		$this->assertStringContainsString( 'rlan_notice=deleted', $this->run_action( array( 'Relevant_Animations_Actions', 'delete' ) ) );
-		$this->assertNull( Relevant_Animations_Rules::get( $id ) );
-	}
-
-	public function test_a_link_of_one_rule_does_not_delete_another() {
-		$this->log_in( 'administrator' );
-		$one = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
-		$two = Relevant_Animations_Rules::save( '', $this->rule( 'h3' ) );
-		$this->follow( Relevant_Animations_Actions::url( Relevant_Animations_Actions::DELETE, $one ) );
-		$_GET['rule']     = $two;
-		$_REQUEST['rule'] = $two;
-		$this->expectException( 'WPDieException' );
-		Relevant_Animations_Actions::delete();
-	}
-
-	/**
-	 * Put a link's query into the request.
-	 *
-	 * @param string $url A link of Relevant_Animations_Actions::url().
-	 */
-	private function follow( $url ) {
-		wp_parse_str( (string) wp_parse_url( html_entity_decode( $url ), PHP_URL_QUERY ), $query );
-		$_GET     = $query;
-		$_REQUEST = $query;
+		$this->post_rules( array( $this->rule( 'h2' ) ) );
+		$this->assertStringContainsString( 'rlan_notice=saved', $this->save() );
 	}
 }

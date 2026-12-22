@@ -31,11 +31,11 @@ class Relevant_Animations_Menu {
 			self::icon(),
 			62
 		);
-		// The first item under the menu: "Rules", not the menu's own name again.
+		// The first item under the menu: "Elements", the editor, not the menu's own name again.
 		add_submenu_page(
 			self::SLUG,
 			__( 'Relevant Animations', 'relevant-animations' ),
-			__( 'Rules', 'relevant-animations' ),
+			__( 'Elements', 'relevant-animations' ),
 			Relevant_Animations_Roles::ACCESS,
 			self::SLUG,
 			array( __CLASS__, 'render' )
@@ -72,7 +72,7 @@ class Relevant_Animations_Menu {
 		}
 	}
 
-	// Animations → Rules: the list, or a rule's form.
+	// Animations → Elements: the editor.
 	public static function render() {
 		Relevant_Animations_Rules_Page::render();
 	}

@@ -46,7 +46,7 @@ class Test_Relevant_Animations_Menu extends Relevant_Animations_TestCase {
 
 		update_option( Relevant_Animations_Roles::OPTION, array( 'editor' ) );
 		$html = $this->printed( array( 'Relevant_Animations_Menu', 'render' ) );
-		$this->assertStringContainsString( 'rlan-rules__empty', $html );
+		$this->assertStringContainsString( 'id="rlan-tiles"', $html );
 	}
 
 	public function test_the_menu_icon_is_an_svg() {

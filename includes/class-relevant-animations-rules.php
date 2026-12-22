@@ -50,7 +50,8 @@ class Relevant_Animations_Rules {
 		if ( ! isset( $rules[ $id ] ) ) {
 			$id = self::new_id( $rules );
 		}
-		$rules[ $id ] = Relevant_Animations_Sanitize::rule( $rule );
+		$rules[ $id ]          = Relevant_Animations_Sanitize::rule( $rule );
+		$rules[ $id ]['saved'] = time();
 		self::store( $rules );
 		return $id;
 	}
@@ -70,20 +71,36 @@ class Relevant_Animations_Rules {
 	}
 
 	/**
-	 * Turn a rule on or off.
+	 * All the rules at once, as the editor has them (its "Update"), in its
+	 * order: a known id keeps its rule's place in the option, any other gets
+	 * a new one. Those not in the list are gone. A rule's "saved" time
+	 * changes only when the rule did.
 	 *
-	 * @param string $id Rule id.
-	 * @param bool   $on On.
-	 * @return bool Whether there was such a rule.
+	 * @param array $items [ id, fields ] each, in order.
+	 * @return string[] The rules' ids, in the same order.
 	 */
-	public static function switch_to( $id, $on ) {
-		$rule = self::get( $id );
-		if ( null === $rule ) {
-			return false;
+	public static function replace( $items ) {
+		$before = self::all();
+		$rules  = array();
+		foreach ( $items as $item ) {
+			$id   = self::is_id( $item[0] ) && isset( $before[ $item[0] ] ) && ! isset( $rules[ $item[0] ] ) ? $item[0] : self::new_id( $before + $rules );
+			$rule = Relevant_Animations_Sanitize::rule( $item[1] );
+
+			$rule['saved'] = isset( $before[ $id ] ) && self::same( $before[ $id ], $rule ) ? $before[ $id ]['saved'] : time();
+			$rules[ $id ]  = $rule;
 		}
-		$rule['enabled'] = (bool) $on;
-		self::save( $id, $rule );
-		return true;
+		self::store( $rules );
+		return array_keys( $rules );
+	}
+
+	/**
+	 * @param array $one   A rule.
+	 * @param array $other Another.
+	 * @return bool Whether they are the same, whenever they were saved.
+	 */
+	private static function same( $one, $other ) {
+		unset( $one['saved'], $other['saved'] );
+		return $one === $other;
 	}
 
 	/**

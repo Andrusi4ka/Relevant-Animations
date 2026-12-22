@@ -59,6 +59,8 @@ class Relevant_Animations_Schema {
 			'threshold' => 10,
 			'pages'     => array(),
 			'devices'   => array_keys( self::devices() ),
+			// When it was last saved (a Unix time, set by Relevant_Animations_Rules::save()), 0 never.
+			'saved'     => 0,
 		);
 	}
 

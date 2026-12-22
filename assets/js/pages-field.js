@@ -3,7 +3,8 @@
  * button that opens a list of boxes: "All of the site" first, then the site's
  * pages, with a search. Ticking a page unticks "All of the site"; ticking "All of
  * the site", or unticking the last page, unticks the pages. The button says
- * what is chosen. Esc or a click outside closes it.
+ * what is chosen. Esc or a click outside closes it. window.relevantAnimationsPages
+ * sets and reads the pages ticked (the editor, for the element chosen).
  */
 ( function () {
 	'use strict';
@@ -81,6 +82,20 @@
 			}
 		} );
 		summary();
+
+		window.relevantAnimationsPages = {
+			set: function ( ids ) {
+				boxes.forEach( function ( box ) {
+					box.checked = ids.indexOf( parseInt( box.value, 10 ) ) !== -1;
+				} );
+				summary();
+			},
+			get: function () {
+				return ticked().map( function ( box ) {
+					return parseInt( box.value, 10 );
+				} );
+			}
+		};
 	}
 
 	document.addEventListener( 'DOMContentLoaded', function () {

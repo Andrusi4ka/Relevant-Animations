@@ -1,25 +1,33 @@
 /**
- * Relevant Animations: a rule's live preview (views/rule-preview.php).
+ * Relevant Animations: a rule's live preview (views/rule-preview.php), beside
+ * the settings as in Relevant Slider.
  *
- * Makes a rule of the form as it is now, the way the site gets it
- * (Relevant_Animations_Frontend::for_script(), with the behaviours from
- * window.relevantAnimationsPreviewData), and plays it with the site's own
- * animate.js on a sample of the element type: at the first sight of the
- * preview, after each change of the animation's settings, and on
- * "Play again". window.relevantAnimationsFormRule() gives the same rule to
- * the picker's "Try here" (assets/js/picker-modal.js).
+ * The preview's page (views/preview-frame.php, the site's animation files)
+ * is drawn in an iframe at the chosen device's screen size, inside the
+ * device's drawing, and scaled down to the column. The rule of the form as
+ * it is now, made the way the site gets it (Relevant_Animations_Frontend::
+ * for_script(), the behaviours from window.relevantAnimationsPreviewData),
+ * plays on the sample of its element type: once the page is there, after
+ * each change of the animation's settings, on another device and on
+ * "Play again" — unless the rule is not for that device (Devices).
+ * window.relevantAnimationsFormRule() gives the same rule to the picker's
+ * "Try here" (assets/js/picker-modal.js).
  */
 ( function () {
 	'use strict';
 
-	var data = window.relevantAnimationsPreviewData || { behaviours: {}, easings: {} };
+	var data = window.relevantAnimationsPreviewData || { behaviours: {}, easings: {}, sizes: {}, drawings: {} };
+	var DEVICE_KEY = 'relevantAnimationsPreviewDevice';
 	// The fields that change how it plays; the others (selector, pages…) do not.
-	var SETTINGS = [ 'type', 'children', 'animation', 'distance', 'strength', 'duration', 'delay', 'easing', 'stagger' ];
-	var playing = [];
-	var timer = null;
+	var SETTINGS = [ 'type', 'children', 'theme', 'animation', 'distance', 'strength', 'duration', 'delay', 'easing', 'stagger' ];
+	var state = { device: 'desktop', ready: false, playing: [], timer: null };
 
 	function field( name ) {
 		return document.getElementById( 'rlan-' + name );
+	}
+
+	function part( name ) {
+		return document.getElementById( 'rlan-preview-' + name );
 	}
 
 	// A number field as the server keeps it: within its bounds.
@@ -61,6 +69,16 @@
 		};
 	}
 
+	function frame() {
+		return part( 'frame' );
+	}
+
+	// Is the rule for the device shown (its box in Devices ticked)?
+	function forThisDevice() {
+		var box = document.querySelector( '#rlan-devices input[value="' + state.device + '"]' );
+		return ! box || box.checked;
+	}
+
 	// The sample's elements the rule would take: those its selector finds, or what is inside them.
 	function targets( sample, rule ) {
 		var found = Array.prototype.slice.call( sample.querySelectorAll( '[data-rlan-target]' ) );
@@ -73,61 +91,130 @@
 	}
 
 	function play() {
+		var page = frame().contentWindow;
+		if ( ! state.ready || ! page || ! page.relevantAnimations ) {
+			return;
+		}
 		var rule = formRule();
-		var sample = document.querySelector( '[data-rlan-sample="' + rule.type + '"]' );
-		window.relevantAnimations.clear( playing );
-		document.querySelectorAll( '[data-rlan-sample]' ).forEach( function ( each ) {
+		var doc = page.document;
+		var sample = doc.querySelector( '[data-rlan-sample="' + rule.type + '"]' );
+		page.relevantAnimations.clear( state.playing );
+		doc.querySelectorAll( '[data-rlan-sample]' ).forEach( function ( each ) {
 			each.hidden = each !== sample;
 		} );
-		playing = sample ? targets( sample, rule ) : [];
-		document.getElementById( 'rlan-preview-scroll' ).hidden = 'scroll' !== rule.kind;
-		document.getElementById( 'rlan-preview-empty' ).hidden = playing.length > 0;
-		window.relevantAnimations.show( playing, rule );
+		doc.querySelector( '.rlan-frame' ).classList.toggle( 'is-scroll', 'scroll' === rule.kind );
+		state.playing = sample && forThisDevice() ? targets( sample, rule ) : [];
+		part( 'off' ).hidden = forThisDevice();
+		part( 'scroll' ).hidden = 'scroll' !== rule.kind || ! forThisDevice();
+		part( 'empty' ).hidden = ! sample || ! forThisDevice() || state.playing.length > 0;
+		page.relevantAnimations.show( state.playing, rule );
+		if ( 'scroll' === rule.kind && sample ) {
+			sample.scrollIntoView( { block: 'center' } );
+		}
 	}
 
 	function soon() {
-		window.clearTimeout( timer );
-		timer = window.setTimeout( play, 300 );
+		window.clearTimeout( state.timer );
+		state.timer = window.setTimeout( play, 300 );
 	}
 
 	function onChange( event ) {
-		var name = event.target && event.target.id ? event.target.id.replace( /^rlan-/, '' ) : '';
-		if ( SETTINGS.indexOf( name ) !== -1 ) {
+		var target = event.target || {};
+		var name = target.id ? target.id.replace( /^rlan-/, '' ) : '';
+		if ( SETTINGS.indexOf( name ) !== -1 || ( target.closest && target.closest( '#rlan-devices' ) ) ) {
 			soon();
 		}
 	}
 
-	// The first time it comes into view: played for someone to see it.
-	function playWhenSeen( preview ) {
-		if ( ! ( 'IntersectionObserver' in window ) ) {
-			play();
+	// The device's place and size: px of the screen per unit of its drawing.
+	function placing( device ) {
+		var size = data.sizes[ device ];
+		var drawing = data.drawings[ device ];
+		var unit = size[ 0 ] / drawing.screen[ 2 ];
+		return { size: size, drawing: drawing, unit: unit, outer: [ drawing.width * unit, drawing.height * unit ] };
+	}
+
+	// Drawn at the device's size, scaled down: all of it in the column and in the window.
+	function fit() {
+		var place = placing( state.device );
+		var stage = part( 'stage' );
+		var image = document.querySelector( '.rlan-preview__device[data-device="' + state.device + '"]' );
+		// Stuck below the admin bar: the bar, its padding and the notes above it.
+		var room = Math.max( 300, window.innerHeight - 150 );
+		var scale = Math.min( 1, stage.clientWidth / place.outer[ 0 ], room / place.outer[ 1 ] );
+		var left = Math.max( 0, ( stage.clientWidth - place.outer[ 0 ] * scale ) / 2 );
+		var style = frame().style;
+		style.width = place.size[ 0 ] + 'px';
+		style.height = place.size[ 1 ] + 'px';
+		style.transform = 'scale(' + scale + ')';
+		style.left = ( left + place.drawing.screen[ 0 ] * place.unit * scale ) + 'px';
+		style.top = ( place.drawing.screen[ 1 ] * place.unit * scale ) + 'px';
+		style.borderRadius = ( place.drawing.radius * place.unit ) + 'px';
+		document.querySelectorAll( '.rlan-preview__device' ).forEach( function ( each ) {
+			each.hidden = each !== image;
+		} );
+		image.style.left = left + 'px';
+		image.style.width = ( place.outer[ 0 ] * scale ) + 'px';
+		image.style.height = ( place.outer[ 1 ] * scale ) + 'px';
+		document.getElementById( 'rlan-preview' ).classList.add( 'rlan-preview--device' );
+		stage.style.height = Math.ceil( place.outer[ 1 ] * scale ) + 'px';
+	}
+
+	function choose( device ) {
+		if ( ! data.sizes[ device ] ) {
 			return;
 		}
-		var observer = new IntersectionObserver( function ( entries ) {
-			if ( entries[ 0 ].isIntersecting ) {
-				observer.disconnect();
-				play();
-			}
-		}, { threshold: 0.3 } );
-		observer.observe( preview );
+		state.device = device;
+		try {
+			window.localStorage.setItem( DEVICE_KEY, device );
+		} catch ( error ) {}
+		document.querySelectorAll( '.rlan-segmented__btn[data-device]' ).forEach( function ( button ) {
+			button.setAttribute( 'aria-pressed', button.getAttribute( 'data-device' ) === device ? 'true' : 'false' );
+		} );
+		fit();
+		play();
+	}
+
+	function lastDevice() {
+		try {
+			return window.localStorage.getItem( DEVICE_KEY ) || 'desktop';
+		} catch ( error ) {
+			return 'desktop';
+		}
 	}
 
 	window.relevantAnimationsFormRule = formRule;
+	// The editor, when another element is chosen.
+	window.relevantAnimationsPreview = { play: soon };
 
 	document.addEventListener( 'DOMContentLoaded', function () {
-		var preview = document.getElementById( 'rlan-preview' );
 		var form = document.querySelector( '.rlan-edit__form' );
-		if ( ! preview || ! form || ! window.relevantAnimations ) {
+		if ( ! document.getElementById( 'rlan-preview' ) || ! form ) {
 			return;
 		}
-		// The type's own sample at once, played or not yet.
-		document.querySelectorAll( '[data-rlan-sample]' ).forEach( function ( sample ) {
-			sample.hidden = sample.getAttribute( 'data-rlan-sample' ) !== field( 'type' ).value;
-		} );
-		document.getElementById( 'rlan-preview-calm' ).hidden = ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		part( 'calm' ).hidden = ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 		form.addEventListener( 'change', onChange );
 		form.addEventListener( 'input', onChange );
-		document.getElementById( 'rlan-preview-play' ).addEventListener( 'click', play );
-		playWhenSeen( preview );
+		part( 'play' ).addEventListener( 'click', play );
+		document.querySelectorAll( '.rlan-segmented__btn[data-device]' ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				choose( button.getAttribute( 'data-device' ) );
+			} );
+		} );
+		window.addEventListener( 'resize', fit );
+		// Its column shown (an element chosen) or narrower or wider: drawn again.
+		if ( window.ResizeObserver ) {
+			new window.ResizeObserver( fit ).observe( part( 'stage' ) );
+		}
+		frame().addEventListener( 'load', function () {
+			state.ready = true;
+			play();
+		} );
+		choose( lastDevice() );
+		// Loaded before this ran: no load event to come.
+		if ( frame().contentDocument && 'complete' === frame().contentDocument.readyState && frame().contentWindow.relevantAnimations ) {
+			state.ready = true;
+			play();
+		}
 	} );
 }() );

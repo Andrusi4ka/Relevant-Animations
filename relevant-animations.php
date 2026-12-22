@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Relevant Animations
  * Description:       Animations for any element of the site: pick it by a selector, class or tag, choose an animation for text, images or blocks, set it up, and it plays as the page scrolls.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Relevant AS
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RELEVANT_ANIMATIONS_VERSION', '1.0.0' );
+define( 'RELEVANT_ANIMATIONS_VERSION', '1.1.0' );
 define( 'RELEVANT_ANIMATIONS_REPOSITORY', 'https://github.com/Andrusi4ka/Relevant-Animations/' );
 define( 'RELEVANT_ANIMATIONS_FILE', __FILE__ );
 define( 'RELEVANT_ANIMATIONS_DIR', plugin_dir_path( __FILE__ ) );

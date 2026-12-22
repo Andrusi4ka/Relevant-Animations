@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Relevant Animations 1.0.0\n"
+"Project-Id-Version: Relevant Animations 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/relevant-animations\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T09:25:26+01:00\n"
+"POT-Creation-Date: 2026-12-22T10:33:30+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: relevant-animations\n"
@@ -36,17 +36,25 @@ msgstr ""
 msgid "https://relevant.no/"
 msgstr ""
 
-#: includes/class-relevant-animations-actions.php:93
+#: includes/class-relevant-animations-actions.php:68
 msgid "Sorry, you are not allowed to change the animations."
 msgstr ""
 
+#: includes/class-relevant-animations-fields.php:137
+#: views/editor-elements.php:33
+#: views/rule-main.php:27
+msgid "Element type"
+msgstr ""
+
 #: includes/class-relevant-animations-menu.php:27
-#: views/rules-page.php:16
+#: views/editor.php:21
 msgid "Animations"
 msgstr ""
 
 #: includes/class-relevant-animations-menu.php:38
-msgid "Rules"
+#: views/editor-elements.php:19
+#: views/editor-elements.php:27
+msgid "Elements"
 msgstr ""
 
 #: includes/class-relevant-animations-pages-field.php:48
@@ -96,7 +104,7 @@ msgid "%d elements on this page."
 msgstr ""
 
 #: includes/class-relevant-animations-picker.php:92
-#: includes/class-relevant-animations-rules-page.php:121
+#: includes/class-relevant-animations-rules-page.php:157
 msgid "This is not a selector the browser understands."
 msgstr ""
 
@@ -123,213 +131,290 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:64
-msgid "The animation was saved."
+#: includes/class-relevant-animations-rules-page.php:48
+msgid "The animations were saved."
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:65
-msgid "The selector is not one the site can use, so the animation was saved turned off. Fix the selector and save it again."
+#: includes/class-relevant-animations-rules-page.php:49
+msgid "An element has a selector the site cannot use, so it was saved turned off. Fix its selector and update again."
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:66
-msgid "The animation was deleted."
+#: includes/class-relevant-animations-rules-page.php:50
+msgid "Nothing was saved: the editor sent no elements. Please try again."
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:67
-msgid "The animation was turned on."
+#: includes/class-relevant-animations-rules-page.php:72
+msgid "Element"
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:68
-msgid "The animation was turned off."
+#: includes/class-relevant-animations-rules-page.php:73
+msgid "Motion"
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:69
-msgid "There is no such animation any more."
+#: includes/class-relevant-animations-rules-page.php:74
+msgid "Timing"
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:110
-msgid "Delete this animation?"
+#: includes/class-relevant-animations-rules-page.php:75
+#: views/rule-start.php:23
+msgid "Start"
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:122
+#: includes/class-relevant-animations-rules-page.php:76
+msgid "Where"
+msgstr ""
+
+#: includes/class-relevant-animations-rules-page.php:116
+msgid "No selector yet"
+msgstr ""
+
+#: includes/class-relevant-animations-rules-page.php:117
+msgid "Delete this element? It is gone once you update."
+msgstr ""
+
+#. translators: %s: the element's name or selector.
+#: includes/class-relevant-animations-rules-page.php:119
+msgid "On or off: %s"
+msgstr ""
+
+#. translators: %s: the element's name or selector.
+#: includes/class-relevant-animations-rules-page.php:121
+msgid "Delete: %s"
+msgstr ""
+
+#. translators: %s: the element's name or selector.
+#: includes/class-relevant-animations-rules-page.php:123
+msgid "Duplicate: %s"
+msgstr ""
+
+#. translators: %s: the element's name or selector.
+#: includes/class-relevant-animations-rules-page.php:125
+msgid "Move: %s. Drag it, or press the arrow keys."
+msgstr ""
+
+#. translators: %s: the name or selector of the element copied.
+#: includes/class-relevant-animations-rules-page.php:127
+msgid "%s copy"
+msgstr ""
+
+#. translators: 1: how many elements, 2: how many of them are on.
+#: includes/class-relevant-animations-rules-page.php:139
+msgid "%1$d element, %2$d on"
+msgid_plural "%1$d elements, %2$d on"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-relevant-animations-rules-page.php:158
 msgid "A selector may not have < { } ; @ or \\ in it."
 msgstr ""
 
-#: includes/class-relevant-animations-rules-page.php:123
+#: includes/class-relevant-animations-rules-page.php:159
+msgid "Type the selector of the elements to animate, or pick one on the page."
+msgstr ""
+
+#: includes/class-relevant-animations-rules-page.php:160
 msgid "Tick at least one device, or the animation plays nowhere."
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:70
+#: includes/class-relevant-animations-schema.php:72
 msgid "Block"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:71
+#: includes/class-relevant-animations-schema.php:73
 msgid "Image"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:72
+#: includes/class-relevant-animations-schema.php:74
 msgid "Text"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:85
-#: includes/class-relevant-animations-schema.php:97
+#: includes/class-relevant-animations-schema.php:87
+#: includes/class-relevant-animations-schema.php:99
 msgid "Fade in"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:86
+#: includes/class-relevant-animations-schema.php:88
 msgid "Rise from below"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:87
+#: includes/class-relevant-animations-schema.php:89
 msgid "Drop from above"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:88
+#: includes/class-relevant-animations-schema.php:90
 msgid "Come from the left"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:89
+#: includes/class-relevant-animations-schema.php:91
 msgid "Come from the right"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:90
+#: includes/class-relevant-animations-schema.php:92
 msgid "Grow"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:91
+#: includes/class-relevant-animations-schema.php:93
 msgid "Shrink into place"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:92
+#: includes/class-relevant-animations-schema.php:94
 msgid "Flip down"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:93
+#: includes/class-relevant-animations-schema.php:95
 msgid "Flip sideways"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:94
+#: includes/class-relevant-animations-schema.php:96
 msgid "Turn"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:98
+#: includes/class-relevant-animations-schema.php:100
 msgid "Zoom in"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:99
+#: includes/class-relevant-animations-schema.php:101
 msgid "Zoom out inside its frame"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:100
+#: includes/class-relevant-animations-schema.php:102
 msgid "Curtain to the right"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:101
+#: includes/class-relevant-animations-schema.php:103
 msgid "Curtain to the left"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:102
+#: includes/class-relevant-animations-schema.php:104
 msgid "Curtain down"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:103
+#: includes/class-relevant-animations-schema.php:105
 msgid "Curtain up"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:104
+#: includes/class-relevant-animations-schema.php:106
 msgid "Come into focus"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:105
+#: includes/class-relevant-animations-schema.php:107
 msgid "Black and white to color"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:106
+#: includes/class-relevant-animations-schema.php:108
 msgid "Ken Burns (slow zoom)"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:107
+#: includes/class-relevant-animations-schema.php:109
 msgid "Parallax"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:111
+#: includes/class-relevant-animations-schema.php:113
 msgid "Words one by one"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:112
+#: includes/class-relevant-animations-schema.php:114
 msgid "Letters one by one"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:113
+#: includes/class-relevant-animations-schema.php:115
 msgid "Lines rise from under a mask"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:114
+#: includes/class-relevant-animations-schema.php:116
 msgid "Words come out of blur"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:115
+#: includes/class-relevant-animations-schema.php:117
 msgid "Typewriter"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:116
+#: includes/class-relevant-animations-schema.php:118
 msgid "Count up the numbers"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:117
+#: includes/class-relevant-animations-schema.php:119
 msgid "Draw an underline"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:118
+#: includes/class-relevant-animations-schema.php:120
 msgid "Fade in (the whole text)"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:129
+#: includes/class-relevant-animations-schema.php:131
 msgid "Smooth"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:130
+#: includes/class-relevant-animations-schema.php:132
 msgid "Slow at the end"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:131
+#: includes/class-relevant-animations-schema.php:133
 msgid "Slow at both ends"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:132
+#: includes/class-relevant-animations-schema.php:134
 msgid "Even"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:133
+#: includes/class-relevant-animations-schema.php:135
 msgid "With a bounce"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:144
+#: includes/class-relevant-animations-schema.php:146
 msgid "Skip those elements"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:145
+#: includes/class-relevant-animations-schema.php:147
 msgid "Animate them anyway"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:154
+#: includes/class-relevant-animations-schema.php:156
 msgid "When it comes into view"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:155
+#: includes/class-relevant-animations-schema.php:157
 msgid "As soon as the page opens"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:166
+#: includes/class-relevant-animations-schema.php:168
 msgid "Desktop"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:167
+#: includes/class-relevant-animations-schema.php:169
 msgid "Tablet"
 msgstr ""
 
-#: includes/class-relevant-animations-schema.php:168
+#: includes/class-relevant-animations-schema.php:170
 msgid "Phone"
+msgstr ""
+
+#: views/editor-elements.php:21
+msgid "Each element is a part of the site, picked by a selector, with its animation. Choose one to set it up below. When two find the same part of the site, the first one animates it."
+msgstr ""
+
+#: views/editor-elements.php:24
+msgid "No elements yet"
+msgstr ""
+
+#: views/editor-elements.php:25
+msgid "Add a text, an image or a block, give it the selector of what to animate on the site, and choose its animation."
+msgstr ""
+
+#: views/editor-elements.php:31
+msgid "Add element"
+msgstr ""
+
+#: views/editor-settings.php:22
+msgid "Settings sections"
+msgstr ""
+
+#: views/editor.php:32
+msgid "Element settings"
+msgstr ""
+
+#: views/editor.php:34
+msgid "Add an element above, or choose one, to set up its animation."
 msgstr ""
 
 #: views/picker-modal.php:17
@@ -350,11 +435,12 @@ msgid "A page of the site"
 msgstr ""
 
 #: views/picker-modal.php:26
-#: views/rule-elements.php:17
+#: views/rule-element.php:20
 msgid "Selector"
 msgstr ""
 
 #: views/picker-modal.php:28
+#: views/rule-element.php:18
 msgid "Which elements"
 msgstr ""
 
@@ -374,148 +460,100 @@ msgstr ""
 msgid "Use this"
 msgstr ""
 
-#: views/rule-animation.php:27
-#: views/rule-animation.php:30
-#: views/rules-page.php:31
-msgid "Animation"
-msgstr ""
-
-#: views/rule-animation.php:34
-msgid "Distance"
-msgstr ""
-
-#: views/rule-animation.php:37
-msgid "How far away the element starts."
-msgstr ""
-
-#: views/rule-animation.php:41
-msgid "Strength"
-msgstr ""
-
-#: views/rule-animation.php:44
-msgid "How much bigger or smaller the image gets; for Parallax, how far it moves."
-msgstr ""
-
-#: views/rule-animation.php:48
-msgid "Duration"
-msgstr ""
-
-#: views/rule-animation.php:51
-msgid "Ken Burns is slow: 6000–12000 ms look best."
-msgstr ""
-
-#: views/rule-animation.php:55
-msgid "Delay"
-msgstr ""
-
-#: views/rule-animation.php:59
-msgid "Easing"
-msgstr ""
-
-#: views/rule-animation.php:63
-msgid "One after another"
-msgstr ""
-
-#: views/rule-animation.php:66
-msgid "When several elements start together, each next one waits this long. 0: all at once."
-msgstr ""
-
-#: views/rule-animation.php:67
-msgid "For text, also the time between its words, letters or lines: 20–50 ms for letters, 80–150 ms for words."
-msgstr ""
-
-#: views/rule-edit.php:19
-#: views/rules-page.php:17
-msgid "Add animation"
-msgstr ""
-
-#: views/rule-edit.php:19
-msgid "Edit animation"
-msgstr ""
-
-#: views/rule-edit.php:20
-msgid "All animations"
-msgstr ""
-
-#: views/rule-edit.php:32
-msgid "Save animation"
-msgstr ""
-
-#: views/rule-edit.php:33
-msgid "Cancel"
-msgstr ""
-
-#: views/rule-edit.php:35
-#: views/rules-row.php:30
-msgid "Delete"
-msgstr ""
-
-#: views/rule-elements.php:14
-#: views/rules-page.php:30
-msgid "Elements"
-msgstr ""
-
-#: views/rule-elements.php:20
-msgid "Pick on the page"
-msgstr ""
-
-#: views/rule-elements.php:22
-msgid "A CSS selector: a class (.hero-title), an id (#about), a tag (h2), or a mix (.services .card). Several, separated by commas."
-msgstr ""
-
-#: views/rule-elements.php:26
-msgid "Element type"
-msgstr ""
-
-#: views/rule-elements.php:30
-msgid "Children"
-msgstr ""
-
-#: views/rule-elements.php:32
-msgid "Animate what is inside the element, one after another, instead of the element itself"
-msgstr ""
-
-#: views/rule-elements.php:33
-msgid "For a row of cards or a list: the selector picks the row, its cards come in one by one."
-msgstr ""
-
-#: views/rule-elements.php:37
-msgid "When the theme animates it too"
-msgstr ""
-
-#: views/rule-elements.php:40
-msgid "Woodmart and WPBakery have animations of their own. Two at once make an element blink or jump. “Skip those elements” leaves to them the elements they animate, or whose parent they animate. To have this animation instead, set Animation to None in that element’s settings in Woodmart or WPBakery."
-msgstr ""
-
-#: views/rule-elements.php:44
-msgid "Name"
-msgstr ""
-
-#: views/rule-elements.php:47
-msgid "Optional, for the list of animations only."
-msgstr ""
-
-#: views/rule-preview.php:14
-msgid "Preview"
-msgstr ""
-
-#: views/rule-preview.php:18
+#: views/preview-frame.php:32
 msgid "Every word finds its moment"
 msgstr ""
 
-#: views/rule-preview.php:19
+#: views/preview-frame.php:33
 msgid "More than <strong>1 250</strong> happy clients since 2015, and 98,5% of them come back."
 msgstr ""
 
-#: views/rule-preview.php:31
+#: views/rule-element.php:24
+msgid "Pick on the page"
+msgstr ""
+
+#: views/rule-element.php:27
+msgid "A CSS selector: a class (.hero-title), an id (#about), a tag (h2), or a mix (.services .card). Several, separated by commas."
+msgstr ""
+
+#: views/rule-element.php:31
+msgid "Name"
+msgstr ""
+
+#: views/rule-element.php:34
+msgid "Optional, for its tile only."
+msgstr ""
+
+#: views/rule-element.php:39
+msgid "Inside the element"
+msgstr ""
+
+#: views/rule-element.php:42
+msgid "Animate what is inside the element, one after another, instead of the element itself"
+msgstr ""
+
+#: views/rule-element.php:43
+msgid "For a row of cards or a list: the selector picks the row, its cards come in one by one."
+msgstr ""
+
+#: views/rule-element.php:48
+msgid "Theme animations"
+msgstr ""
+
+#: views/rule-element.php:50
+msgid "When the theme animates it too"
+msgstr ""
+
+#: views/rule-element.php:53
+msgid "Woodmart and WPBakery have animations of their own. Two at once make an element blink or jump. “Skip those elements” leaves to them the elements they animate, or whose parent they animate. To have this animation instead, set Animation to None in that element’s settings in Woodmart or WPBakery."
+msgstr ""
+
+#: views/rule-main.php:24
+#: views/rule-main.php:31
+msgid "Animation"
+msgstr ""
+
+#: views/rule-motion.php:19
+msgid "Movement"
+msgstr ""
+
+#: views/rule-motion.php:21
+msgid "Distance"
+msgstr ""
+
+#: views/rule-motion.php:24
+msgid "How far away the element starts."
+msgstr ""
+
+#: views/rule-motion.php:28
+msgid "Strength"
+msgstr ""
+
+#: views/rule-motion.php:31
+msgid "How much bigger or smaller the image gets; for Parallax, how far it moves."
+msgstr ""
+
+#: views/rule-preview.php:18
+msgid "Preview"
+msgstr ""
+
+#: views/rule-preview.php:19
+msgid "Device"
+msgstr ""
+
+#: views/rule-preview.php:29
 msgid "Play again"
 msgstr ""
 
 #: views/rule-preview.php:32
-msgid "Parallax follows the scroll: scroll this page to see the picture move."
+msgid "This animation does not play on this device: it is not ticked in Devices."
 msgstr ""
 
 #: views/rule-preview.php:33
+msgid "Parallax follows the scroll: scroll inside the screen to see the picture move."
+msgstr ""
+
+#: views/rule-preview.php:34
 msgid "With Children ticked, the sample has nothing inside to animate."
 msgstr ""
 
@@ -523,40 +561,83 @@ msgstr ""
 msgid "Your system asks for less motion: on the site you will see no animation, like other visitors who asked for it. The preview plays it anyway."
 msgstr ""
 
-#: views/rule-start.php:18
-msgid "Parallax follows the scroll of the page: it has no start or timing."
+#: views/rule-preview.php:37
+msgid "Animation preview"
+msgstr ""
+
+#: views/rule-save.php:22
+msgid "Save"
+msgstr ""
+
+#: views/rule-save.php:25
+msgid "Toggle panel: Save"
+msgstr ""
+
+#: views/rule-save.php:39
+msgid "Saved:"
+msgstr ""
+
+#: views/rule-save.php:44
+msgid "Update"
 msgstr ""
 
 #: views/rule-start.php:20
-msgid "Start"
+msgid "Parallax follows the scroll of the page: it has no start or timing."
 msgstr ""
 
-#: views/rule-start.php:23
-#: views/rules-page.php:32
+#: views/rule-start.php:25
 msgid "Starts"
 msgstr ""
 
-#: views/rule-start.php:27
+#: views/rule-start.php:29
 msgid "Start point"
 msgstr ""
 
-#: views/rule-start.php:30
+#: views/rule-start.php:32
 msgid "How far up from the bottom of the window the element has to come before it starts. 0: as soon as it shows."
 msgstr ""
 
-#: views/rule-start.php:34
-msgid "Repeat"
-msgstr ""
-
-#: views/rule-start.php:35
+#: views/rule-start.php:36
 msgid "Every time it comes into view, not only the first time"
 msgstr ""
 
-#: views/rule-where.php:16
-#: views/rules-page.php:33
-msgid "Where"
+#: views/rule-timing.php:22
+msgid "Speed"
 msgstr ""
 
+#: views/rule-timing.php:24
+msgid "Duration"
+msgstr ""
+
+#: views/rule-timing.php:27
+msgid "Ken Burns is slow: 6000–12000 ms look best."
+msgstr ""
+
+#: views/rule-timing.php:31
+msgid "Delay"
+msgstr ""
+
+#: views/rule-timing.php:35
+msgid "Easing"
+msgstr ""
+
+#: views/rule-timing.php:40
+msgid "One after another"
+msgstr ""
+
+#: views/rule-timing.php:42
+msgid "Wait between them"
+msgstr ""
+
+#: views/rule-timing.php:45
+msgid "When several elements start together, each next one waits this long. 0: all at once."
+msgstr ""
+
+#: views/rule-timing.php:46
+msgid "For text, also the time between its words, letters or lines: 20–50 ms for letters, 80–150 ms for words."
+msgstr ""
+
+#: views/rule-where.php:17
 #: views/rule-where.php:19
 msgid "Pages"
 msgstr ""
@@ -565,49 +646,12 @@ msgstr ""
 msgid "All of the site: every page, post and archive. Or only the pages ticked."
 msgstr ""
 
-#: views/rule-where.php:26
+#: views/rule-where.php:27
 msgid "Devices"
 msgstr ""
 
-#: views/rule-where.php:30
+#: views/rule-where.php:32
 msgid "By the width of the window: phones up to 767 px, tablets up to 1024 px."
-msgstr ""
-
-#: views/rule-where.php:34
-#: views/rules-page.php:34
-msgid "On"
-msgstr ""
-
-#: views/rule-where.php:35
-msgid "The animation plays on the site"
-msgstr ""
-
-#: views/rules-page.php:20
-msgid "A rule picks elements of the site by a selector, class or tag and gives them an animation: one for text, images or blocks."
-msgstr ""
-
-#: views/rules-page.php:23
-msgid "No animations yet."
-msgstr ""
-
-#: views/rules-page.php:24
-msgid "Add the first animation"
-msgstr ""
-
-#: views/rules-row.php:26
-msgid "No selector"
-msgstr ""
-
-#: views/rules-row.php:29
-msgid "Edit"
-msgstr ""
-
-#: views/rules-row.php:38
-msgid "On: turn it off"
-msgstr ""
-
-#: views/rules-row.php:38
-msgid "Off: turn it on"
 msgstr ""
 
 #: views/settings-page.php:20

@@ -1,0 +1,110 @@
+/*
+ * Relevant Animations: the preview's page (views/preview-frame.php), in the
+ * rule form's iframe at a device's screen size. A plain page: the sample of
+ * the rule's element type in the middle of the screen.
+ */
+html,
+body {
+	margin: 0;
+	background: #fff;
+	color: #1d2327;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.rlan-frame {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 48px 32px;
+	overflow: hidden;
+}
+
+/* Parallax follows the scroll: room above and below to scroll the picture through. */
+.rlan-frame.is-scroll {
+	padding-top: 80vh;
+	padding-bottom: 80vh;
+}
+
+.rlan-frame__sample {
+	width: 100%;
+	max-width: 880px;
+}
+
+.rlan-frame__sample[hidden] {
+	display: none;
+}
+
+.rlan-frame__heading {
+	margin: 0 0 20px;
+	font-size: clamp(30px, 6vw, 56px);
+	line-height: 1.15;
+}
+
+.rlan-frame__text {
+	margin: 0;
+	font-size: clamp(17px, 2.4vw, 22px);
+	line-height: 1.6;
+}
+
+.rlan-frame__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+.rlan-frame__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+/* A phone's screen: the cards one under another, as a theme has them. */
+@media (max-width: 767px) {
+	.rlan-frame {
+		padding: 32px 20px;
+	}
+
+	.rlan-frame__cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+}
+
+.rlan-frame__card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-height: 180px;
+	padding: 24px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 8px;
+}
+
+@media (max-width: 767px) {
+	.rlan-frame__card {
+		min-height: 110px;
+	}
+}
+
+.rlan-frame__bar {
+	display: block;
+	height: 16px;
+	background: #2271b1;
+	border-radius: 8px;
+	opacity: 0.55;
+}
+
+.rlan-frame__bar--short {
+	width: 60%;
+	opacity: 0.3;
+}
+
+.rlan-frame__bar--line {
+	width: 80%;
+	height: 10px;
+	opacity: 0.2;
+}

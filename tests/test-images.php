@@ -90,9 +90,9 @@ class Test_Relevant_Animations_Images extends Relevant_Animations_TestCase {
 
 	public function test_the_form_has_both_lists_and_its_conditions() {
 		$this->log_in( 'administrator' );
-		$_GET = array( 'rule' => 'new' );
+		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
-		$this->assertStringContainsString( '<option value="image"', $html );
+		$this->assertStringContainsString( 'data-type="image" aria-pressed', $html );
 		$this->assertMatchesRegularExpression( '/data-rlan-animations="[^"]*&quot;parallax&quot;/', $html );
 		$this->assertStringContainsString( 'data-rlan-show="animation=zoom-in zoom-frame ken-burns parallax"', $html );
 		$this->assertStringContainsString( 'data-rlan-hide="animation=parallax"', $html );

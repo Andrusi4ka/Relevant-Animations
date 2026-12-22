@@ -1,21 +1,5 @@
-/* Relevant Animations: the plugin's admin pages (Rules, Settings). */
-
-/* Rules: no rules yet. */
-.rlan-rules__empty {
-	max-width: 720px;
-	margin-top: 16px;
-	padding: 32px 24px;
-	border: 1px dashed #c3c4c7;
-	border-radius: 4px;
-	background: #fff;
-	color: #50575e;
-	text-align: center;
-}
-
-.rlan-rules__empty p {
-	margin: 0;
-	font-size: 14px;
-}
+/* Relevant Animations: the plugin's admin pages (Elements, Settings).
+   The editor's tiles and "Add element": editor.css. */
 
 /* Settings: the roles with access. */
 .rlan-settings__roles {
@@ -41,37 +25,7 @@
 	font-size: 11px;
 }
 
-/* Rules: the list. */
-.rlan-rules__empty p + p {
-	margin-top: 16px;
-}
-
-.rlan-rules__table {
-	max-width: 1100px;
-	margin-top: 16px;
-}
-
-.rlan-rules__selector {
-	display: inline-block;
-	margin-left: 6px;
-	font-size: 12px;
-}
-
-.rlan-rules__warn {
-	margin-left: 6px;
-	color: #b32d2e;
-}
-
-.rlan-rules__table tr.is-off td {
-	color: #787c82;
-}
-
-.rlan-rules__state {
-	width: 70px;
-	text-align: center !important;
-}
-
-/* On / off: a switch that is a link (the click turns the rule). */
+/* On / off: a switch (a tile's button; the click turns the element). */
 .rlan-switch {
 	position: relative;
 	display: inline-block;
@@ -108,21 +62,6 @@
 	outline: none;
 }
 
-/* A rule's form. */
-.rlan-edit h2 {
-	margin-top: 28px;
-	padding-top: 16px;
-	border-top: 1px solid #dcdcde;
-}
-
-.rlan-edit h2:first-of-type {
-	border-top: 0;
-}
-
-.rlan-edit .form-table tr[hidden] {
-	display: none;
-}
-
 .rlan-unit {
 	color: #50575e;
 }
@@ -135,23 +74,6 @@
 
 .rlan-field-error[hidden] {
 	display: none;
-}
-
-.rlan-devices {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 18px;
-}
-
-.rlan-edit__delete {
-	margin-left: 16px;
-	color: #b32d2e;
-	vertical-align: middle;
-}
-
-.rlan-edit__delete:hover,
-.rlan-edit__delete:focus {
-	color: #8a2424;
 }
 
 /* A rule's Pages: the drop-down with boxes. */
@@ -259,88 +181,222 @@ label.rlan-pages__item:hover {
 	color: #50575e;
 }
 
-/* A rule's preview (views/rule-preview.php). */
+/* The editor: the main column (Elements, Element settings) and the side
+   one (Save), as WordPress's editor. Sized by the form, not the window;
+   narrower, the side column goes under the main one. */
 
-.rlan-preview {
-	max-width: 760px;
+.rlan-edit__form {
+	container-type: inline-size;
 }
 
-.rlan-preview__stage {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 300px;
-	padding: 24px;
-	overflow: hidden;
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
+/* The main column and the side column (280px, as WordPress's). */
+.rlan-edit__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
 }
 
-.rlan-preview__sample[hidden] {
+.rlan-edit__main {
+	min-width: 0;
+	container-type: inline-size;
+}
+
+.rlan-edit__side {
+	min-width: 0;
+	margin-top: 20px;
+}
+
+@container (max-width: 850px) {
+	.rlan-edit__columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The boxes (Elements, Element settings, Save), as WordPress's. */
+.rlan-edit .postbox .hndle {
+	margin: 0;
+	padding: 8px 12px;
+	border-top: 0;
+	font-size: 14px;
+}
+
+.rlan-save .inside {
+	margin: 0;
+	padding: 0;
+}
+
+.rlan-edit__main .postbox {
+	margin-top: 20px;
+}
+
+.rlan-box .inside {
+	margin: 0;
+	padding: 4px 16px 16px;
+}
+
+.rlan-box__empty {
+	margin: 12px 0 4px;
+	color: #50575e;
+}
+
+.rlan-box__empty[hidden],
+.rlan-settings[hidden] {
 	display: none;
 }
 
-.rlan-preview__sample {
-	width: 100%;
-	max-width: 520px;
+.rlan-save__rows {
+	padding: 6px 12px 10px;
 }
 
-.rlan-preview__heading {
-	margin: 0 0 12px;
-	font-size: 28px;
-	line-height: 1.25;
+.rlan-save__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 6px 0;
+	line-height: 20px;
 }
 
-.rlan-preview__text {
-	margin: 0;
-	font-size: 16px;
-	line-height: 1.6;
+.rlan-save__row .dashicons {
+	flex: none;
+	color: #8c8f94;
 }
 
-.rlan-preview__image {
-	display: block;
-	width: 100%;
-	height: auto;
+.rlan-save__actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border-top: 1px solid #dcdcde;
+}
+
+.rlan-save__delete {
+	margin-right: auto;
+	color: #b32d2e;
+}
+
+.rlan-save__delete:hover,
+.rlan-save__delete:focus {
+	color: #8a2424;
+}
+
+.rlan-preview {
+	padding: 12px 16px 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
 	border-radius: 4px;
 }
 
-.rlan-preview__cards {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 16px;
-}
-
-.rlan-preview__card {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	min-height: 140px;
-	padding: 18px;
-	background: #f0f6fc;
-	border: 1px solid #c5d9ed;
-	border-radius: 6px;
-}
-
 .rlan-preview__bar {
-	display: block;
-	height: 12px;
-	background: #2271b1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-bottom: 12px;
+}
+
+.rlan-preview__title {
+	font-weight: 600;
+}
+
+.rlan-segmented {
+	display: flex;
+	gap: 4px;
+	margin-left: auto;
+	padding: 3px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
 	border-radius: 6px;
-	opacity: 0.55;
 }
 
-.rlan-preview__bar--short {
-	width: 60%;
-	opacity: 0.3;
+.rlan-segmented__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 8px;
+	color: #50575e;
+	font: inherit;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	cursor: pointer;
 }
 
-.rlan-preview__actions .description {
-	margin-left: 8px;
+.rlan-segmented__btn:hover {
+	color: #1d2327;
 }
 
-.rlan-preview__actions .description[hidden],
-#rlan-preview-calm[hidden] {
+.rlan-segmented__btn[aria-pressed="true"] {
+	color: #2271b1;
+	background: #fff;
+	border-color: #2271b1;
+}
+
+.rlan-segmented__btn:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+.rlan-segmented__btn .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.rlan-edit .rlan-preview__play {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.rlan-preview__play .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.rlan-preview__note {
+	margin: 0 0 10px;
+}
+
+.rlan-preview__note[hidden] {
+	display: none;
+}
+
+.rlan-preview__stage {
+	position: relative;
+	overflow: hidden;
+}
+
+/* Drawn at the device's screen size, scaled down to the column (preview.js). */
+.rlan-preview__frame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	background: #fff;
+	border: 0;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+	transform-origin: 0 0;
+}
+
+.rlan-preview--device .rlan-preview__frame {
+	box-shadow: none;
+}
+
+/* The device's drawing over the screen; clicks go through to it. */
+.rlan-preview__device {
+	position: absolute;
+	top: 0;
+	z-index: 1;
+	display: block;
+	max-width: none;
+	pointer-events: none;
+	user-select: none;
+}
+
+.rlan-preview__device[hidden] {
 	display: none;
 }
 
@@ -441,5 +497,48 @@ label.rlan-pages__item:hover {
 }
 
 .rlan-picker__theme[hidden] {
+	display: none;
+}
+
+/* The box's arrow, as WordPress draws it on its own screens. */
+.rlan-save .postbox-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.rlan-save .handlediv {
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	color: #787c82;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.rlan-save .handlediv:hover,
+.rlan-save .handlediv:focus {
+	color: #1d2327;
+}
+
+.rlan-save .handlediv:focus {
+	box-shadow: inset 0 0 0 2px #2271b1;
+	outline: 2px solid transparent;
+}
+
+.rlan-save .toggle-indicator::before {
+	display: inline-block;
+	content: "\f142";
+	font: normal 20px/1 dashicons;
+	speak: never;
+}
+
+.rlan-save.closed .toggle-indicator::before {
+	content: "\f140";
+}
+
+.rlan-save.closed .inside {
 	display: none;
 }

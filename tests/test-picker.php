@@ -87,7 +87,7 @@ class Test_Relevant_Animations_Picker extends Relevant_Animations_TestCase {
 
 	public function test_the_form_has_the_preview_and_the_picker() {
 		$this->log_in( 'administrator' );
-		$_GET = array( 'rule' => 'new' );
+		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
 		$this->assertStringContainsString( 'id="rlan-preview"', $html );
 		$this->assertStringContainsString( 'assets/images/preview.svg', $html );
@@ -99,10 +99,10 @@ class Test_Relevant_Animations_Picker extends Relevant_Animations_TestCase {
 
 	public function test_the_form_loads_the_preview_with_every_behaviour() {
 		$this->log_in( 'administrator' );
-		$_GET = array( 'rule' => 'new' );
+		$_GET = array();
 		Relevant_Animations_Rules_Page::enqueue( 'toplevel_page_' . Relevant_Animations_Menu::SLUG );
 		foreach ( self::HANDLES as $name ) {
-			$this->assertSame( 'picker' !== $name, wp_script_is( 'relevant-animations-' . $name ), $name );
+			$this->assertSame( in_array( $name, array( 'preview', 'picker-modal' ), true ), wp_script_is( 'relevant-animations-' . $name ), $name );
 		}
 		$data = Relevant_Animations_Preview::data();
 		foreach ( Relevant_Animations_Schema::types() as $type => $label ) {

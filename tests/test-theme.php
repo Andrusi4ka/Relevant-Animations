@@ -53,7 +53,7 @@ class Test_Relevant_Animations_Theme extends Relevant_Animations_TestCase {
 
 	public function test_the_form_has_the_choice() {
 		$this->log_in( 'administrator' );
-		$_GET = array( 'rule' => 'new' );
+		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
 		$_GET = array();
 		$this->assertStringContainsString( '<select id="rlan-theme" name="rule[theme]"><option value="skip" selected=\'selected\'>Skip those elements</option>', $html );

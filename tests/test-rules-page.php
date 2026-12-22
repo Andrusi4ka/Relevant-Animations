@@ -1,7 +1,7 @@
 <?php
 /**
- * Animations → Rules (Relevant_Animations_Rules_Page): the list, a rule's
- * form, and that both escape what they show.
+ * Animations → Elements (Relevant_Animations_Rules_Page): the editor's page,
+ * the elements handed to its script, and that both escape what they show.
  */
 
 class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
@@ -12,51 +12,71 @@ class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
 	}
 
 	private function page( $query = array() ) {
+		$this->log_in( 'administrator' );
 		$_GET = $query;
 		return $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
 	}
 
-	public function test_the_list_shows_the_rules() {
-		$this->log_in( 'administrator' );
-		$this->assertStringContainsString( 'rlan-rules__empty', $this->page() );
-
-		$id   = Relevant_Animations_Rules::save( '', array( 'title' => 'Hero' ) + $this->rule( '.hero > h1' ) );
+	public function test_the_editor_has_its_boxes_and_one_form() {
 		$html = $this->page( array( 'rlan_notice' => 'saved' ) );
-		$this->assertStringContainsString( '<code class="rlan-rules__selector">.hero &gt; h1</code>', $html );
-		$this->assertStringContainsString( 'Hero', $html );
-		$this->assertStringContainsString( 'Rise from below', $html );
-		$this->assertStringContainsString( 'All of the site', $html );
-		$this->assertStringContainsString( 'The animation was saved.', $html );
-		$this->assertStringContainsString( 'action=relevant_animations_delete&#038;rule=' . $id, $html );
-		$this->assertStringContainsString( 'aria-checked="true"', $html );
+		$this->assertStringContainsString( 'The animations were saved.', $html );
+		$this->assertStringContainsString( 'id="rlan-tiles"', $html );
+		$this->assertStringContainsString( 'id="rlan-rules-data"', $html );
+		$this->assertStringContainsString( 'value="' . Relevant_Animations_Actions::SAVE . '"', $html );
+		$this->assertStringContainsString( 'name="_wpnonce"', $html );
+		$this->assertStringContainsString( 'data-relevant-animations-unsaved', $html );
+		$this->assertSame( 1, substr_count( $html, '<form' ) );
+		foreach ( array( 'text', 'image', 'block' ) as $type ) {
+			$this->assertStringContainsString( 'class="button rlan-add__type" data-type="' . $type . '"', $html );
+		}
+		// The settings: one set, hidden until an element is chosen.
+		$this->assertSame( 1, substr_count( $html, 'id="rlan-selector"' ) );
+		$this->assertStringContainsString( 'id="rlan-settings-body" hidden', $html );
+	}
+
+	public function test_no_elements_yet_says_what_they_are() {
+		$html = $this->page();
+		$this->assertStringContainsString( 'class="postbox rlan-box is-empty" id="rlan-elements"', $html );
+		$this->assertStringContainsString( '<div class="rlan-tiles__empty" id="rlan-tiles-empty">', $html );
+		Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		$html = $this->page();
+		$this->assertStringContainsString( 'class="postbox rlan-box" id="rlan-elements"', $html );
+		$this->assertStringContainsString( 'id="rlan-tiles-empty" hidden>', $html );
+	}
+
+	public function test_the_tiles_words() {
+		$texts = Relevant_Animations_Rules_Page::editor_data()['texts'];
+		foreach ( array( 'turn', 'delete', 'duplicate', 'move', 'copy' ) as $key ) {
+			$this->assertStringContainsString( '%s', $texts[ $key ], $key );
+		}
 	}
 
 	public function test_a_notice_is_only_one_of_the_list() {
-		$this->log_in( 'administrator' );
 		$html = $this->page( array( 'rlan_notice' => '<script>' ) );
 		$this->assertStringNotContainsString( 'notice-', $html );
 	}
 
-	public function test_the_form_of_a_new_and_of_a_saved_rule() {
-		$this->log_in( 'administrator' );
-		$html = $this->page( array( 'rule' => 'new' ) );
-		$this->assertStringContainsString( 'Add animation', $html );
-		$this->assertStringContainsString( 'name="rule_id" value=""', $html );
-		$this->assertStringContainsString( 'data-relevant-animations-unsaved', $html );
-		$this->assertStringContainsString( 'name="_wpnonce"', $html );
-
-		$id   = Relevant_Animations_Rules::save( '', array( 'title' => '"><b>x</b>' ) + $this->rule( '[data-x="1"]' ) );
-		$html = $this->page( array( 'rule' => $id ) );
-		$this->assertStringContainsString( 'Edit animation', $html );
-		$this->assertStringContainsString( 'value="[data-x=&quot;1&quot;]"', $html );
-		$this->assertStringNotContainsString( '<b>x</b>', $html );
-		$this->assertStringContainsString( 'name="rule[devices][]" value="phone" checked', $html );
+	public function test_the_script_gets_the_elements_in_order() {
+		$one  = Relevant_Animations_Rules::save( '', array( 'title' => 'Hero' ) + $this->rule( '.hero > h1' ) );
+		$two  = Relevant_Animations_Rules::save( '', $this->rule( 'h2' ) );
+		$data = Relevant_Animations_Rules_Page::editor_data();
+		$this->assertSame( array( $one, $two ), wp_list_pluck( $data['rules'], 'id' ) );
+		$this->assertSame( 'Hero', $data['rules'][0]['title'] );
+		$this->assertSame( Relevant_Animations_Schema::defaults(), $data['defaults'] );
+		$this->assertSame( Relevant_Animations_Schema::animations( 'image' ), $data['animations']['image'] );
+		$this->assertSame( array( 'desktop', 'tablet', 'phone' ), array_keys( $data['deviceIcons'] ) );
+		foreach ( array_keys( Relevant_Animations_Schema::types() ) as $type ) {
+			$this->assertArrayHasKey( $type, $data['icons'] );
+		}
 	}
 
-	public function test_an_unknown_rule_gives_the_list() {
-		$this->log_in( 'administrator' );
-		$this->assertNull( Relevant_Animations_Rules_Page::editing() );
-		$this->assertStringContainsString( 'rlan-rules', $this->page( array( 'rule' => 'nosuch00' ) ) );
+	public function test_what_the_script_gets_cannot_close_its_tag() {
+		$id   = Relevant_Animations_Rules::save( '', array( 'title' => 'It\'s "x" & </script>' ) + $this->rule( '[data-x="1"]' ) );
+		$json = Relevant_Animations_Preview::json( Relevant_Animations_Rules_Page::editor_data() );
+		$this->assertStringNotContainsString( '</script>', $json );
+		$this->assertStringNotContainsString( '"x"', $json );
+		$this->assertSame( Relevant_Animations_Rules::get( $id ), array_slice( json_decode( $json, true )['rules'][0], 1 ) );
+		$this->assertSame( '[data-x="1"]', json_decode( $json, true )['rules'][0]['selector'] );
 	}
 
 	public function test_the_pages_in_a_few_words() {

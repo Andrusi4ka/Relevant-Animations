@@ -32,6 +32,7 @@ class Relevant_Animations_Sanitize {
 		$clean = array_merge( self::texts( $raw ), self::choices( $raw ), self::numbers( $raw ), self::switches( $raw ) );
 		$clean['pages']   = self::pages( isset( $raw['pages'] ) ? $raw['pages'] : array() );
 		$clean['devices'] = self::devices( isset( $raw['devices'] ) ? $raw['devices'] : array() );
+		$clean['saved']   = isset( $raw['saved'] ) && is_numeric( $raw['saved'] ) ? absint( $raw['saved'] ) : 0;
 		return array_merge( $rule, $clean );
 	}
 

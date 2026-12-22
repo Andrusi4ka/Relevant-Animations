@@ -78,9 +78,9 @@ class Test_Relevant_Animations_Text extends Relevant_Animations_TestCase {
 
 	public function test_the_form_has_the_text_hints() {
 		$this->log_in( 'administrator' );
-		$_GET = array( 'rule' => 'new' );
+		$_GET = array();
 		$html = $this->printed( array( 'Relevant_Animations_Rules_Page', 'render' ) );
-		$this->assertStringContainsString( '<option value="text"', $html );
+		$this->assertStringContainsString( 'data-type="text" aria-pressed', $html );
 		$this->assertStringContainsString( 'data-rlan-show="type=text"', $html );
 		$this->assertStringContainsString( 'data-rlan-hide="animation=parallax typewriter"', $html );
 	}

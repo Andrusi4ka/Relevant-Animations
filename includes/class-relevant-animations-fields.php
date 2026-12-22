@@ -88,40 +88,71 @@ class Relevant_Animations_Fields {
 	}
 
 	/**
-	 * A box with its label.
+	 * An on / off switch with its label: a box underneath, drawn as a
+	 * switch (assets/css/editor.css).
 	 *
 	 * @param string $field Field.
-	 * @param bool   $on    Ticked.
+	 * @param bool   $on    On.
 	 * @param string $label Its text.
 	 * @return string
 	 */
-	public static function checkbox( $field, $on, $label ) {
-		return sprintf(
-			'<label for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1"%3$s> %4$s</label>',
-			esc_attr( self::id( $field ) ),
-			esc_attr( self::name( $field ) ),
-			checked( $on, true, false ),
-			esc_html( $label )
-		);
+	public static function toggle( $field, $on, $label ) {
+		return self::toggle_box( self::id( $field ), self::name( $field ), '1', $on, esc_html( $label ) );
 	}
 
 	/**
-	 * The devices, a box each.
+	 * The devices, a switch each, with the device's icon.
 	 *
-	 * @param string[] $value Ticked.
+	 * @param string[] $value On.
 	 * @return string
 	 */
 	public static function devices( $value ) {
 		$boxes = '';
 		foreach ( Relevant_Animations_Schema::devices() as $key => $device ) {
-			$boxes .= sprintf(
-				'<label class="rlan-device"><input type="checkbox" name="%1$s[]" value="%2$s"%3$s> %4$s</label>',
-				esc_attr( self::name( 'devices' ) ),
-				esc_attr( $key ),
-				checked( in_array( $key, $value, true ), true, false ),
-				esc_html( $device[0] )
-			);
+			$icon   = '<span class="dashicons ' . esc_attr( Relevant_Animations_Preview::ICONS[ $key ] ) . '" aria-hidden="true"></span> ';
+			$boxes .= self::toggle_box( '', self::name( 'devices' ) . '[]', $key, in_array( $key, $value, true ), $icon . esc_html( $device[0] ) );
 		}
 		return '<fieldset class="rlan-devices" id="rlan-devices">' . $boxes . '</fieldset>';
+	}
+
+	/**
+	 * The element type: a button each, over a hidden field that keeps it
+	 * (assets/js/sections.js sets it and says it changed).
+	 *
+	 * @param string $value The type.
+	 * @return string
+	 */
+	public static function types( $value ) {
+		$buttons = '';
+		foreach ( Relevant_Animations_Schema::types() as $key => $name ) {
+			$buttons .= sprintf(
+				'<button type="button" class="rlan-segmented__btn" data-type="%1$s" aria-pressed="%2$s"><span class="dashicons %3$s" aria-hidden="true"></span> %4$s</button>',
+				esc_attr( $key ),
+				$key === $value ? 'true' : 'false',
+				esc_attr( Relevant_Animations_Rules_Page::ICONS[ $key ] ),
+				esc_html( $name )
+			);
+		}
+		$hidden = sprintf( '<input type="hidden" id="%1$s" name="%2$s" value="%3$s">', esc_attr( self::id( 'type' ) ), esc_attr( self::name( 'type' ) ), esc_attr( $value ) );
+		return $hidden . '<div class="rlan-segmented rlan-types" role="group" aria-label="' . esc_attr__( 'Element type', 'relevant-animations' ) . '">' . $buttons . '</div>';
+	}
+
+	/**
+	 * @param string $id    The box's id, or '' for none.
+	 * @param string $name  Its name.
+	 * @param string $value Its value.
+	 * @param bool   $on    Ticked.
+	 * @param string $label Its label, escaped.
+	 * @return string
+	 */
+	private static function toggle_box( $id, $name, $value, $on, $label ) {
+		return sprintf(
+			'<label class="rlan-toggle"><input type="checkbox" role="switch"%1$s name="%2$s" value="%3$s"%4$s><span class="rlan-toggle__track" aria-hidden="true"></span><span class="rlan-toggle__label">%5$s</span></label>',
+			'' === $id ? '' : ' id="' . esc_attr( $id ) . '"',
+			esc_attr( $name ),
+			esc_attr( $value ),
+			checked( $on, true, false ),
+			$label
+		);
 	}
 }
