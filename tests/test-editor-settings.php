@@ -1,7 +1,7 @@
 <?php
 /**
- * An element's settings in the editor (views/editor-settings.php): the
- * Animation card, the menu of sections and their cards, the switches.
+ * An element's settings in the editor (views/editor-settings.php): the menu
+ * of sections and their cards, the switches.
  */
 
 class Test_Relevant_Animations_Editor_Settings extends Relevant_Animations_TestCase {
@@ -17,7 +17,7 @@ class Test_Relevant_Animations_Editor_Settings extends Relevant_Animations_TestC
 			$this->assertSame( 1, substr_count( $html, 'class="rlan-sections__item" data-section="' . $key . '"' ) );
 			$this->assertStringContainsString( '<section class="rlan-section" id="rlan-section-' . $key . '"', $html );
 		}
-		$this->assertSame( array( 'element', 'motion', 'timing', 'start', 'where' ), array_keys( Relevant_Animations_Rules_Page::sections() ) );
+		$this->assertSame( array( 'element', 'animation', 'timing', 'start', 'where' ), array_keys( Relevant_Animations_Rules_Page::sections() ) );
 	}
 
 	public function test_every_field_is_there_once() {
@@ -28,23 +28,25 @@ class Test_Relevant_Animations_Editor_Settings extends Relevant_Animations_TestC
 		}
 	}
 
-	public function test_the_animation_card_comes_before_the_sections() {
+	public function test_no_card_over_the_sections() {
 		$html = $this->page();
-		$this->assertLessThan( strpos( $html, 'class="rlan-sections"' ), strpos( $html, 'id="rlan-animation"' ) );
-		$this->assertLessThan( strpos( $html, 'class="rlan-sections"' ), strpos( $html, 'id="rlan-type"' ) );
+		$this->assertStringNotContainsString( 'rlan-card--main', $html );
+		// The menu comes first in the settings.
+		$this->assertLessThan( strpos( $html, 'id="rlan-type"' ), strpos( $html, 'class="rlan-sections"' ) );
 		$this->assertStringContainsString( '<input type="hidden" id="rlan-type" name="rule[type]" value="' . Relevant_Animations_Schema::defaults()['type'] . '">', $html );
 	}
-
 	public function test_each_field_in_its_section() {
 		$html = $this->page();
 		$in   = array(
-			'element' => 'selector',
-			'motion'  => 'distance',
-			'timing'  => 'stagger',
-			'start'   => 'trigger',
-			'where'   => 'devices',
+			array( 'element', 'type' ),
+			array( 'element', 'selector' ),
+			array( 'animation', 'animation' ),
+			array( 'animation', 'distance' ),
+			array( 'timing', 'stagger' ),
+			array( 'start', 'trigger' ),
+			array( 'where', 'devices' ),
 		);
-		foreach ( $in as $section => $field ) {
+		foreach ( $in as list( $section, $field ) ) {
 			$start = strpos( $html, 'id="rlan-section-' . $section . '"' );
 			$end   = strpos( $html, '</section>', $start );
 			$at    = strpos( $html, 'id="rlan-' . $field . '"' );

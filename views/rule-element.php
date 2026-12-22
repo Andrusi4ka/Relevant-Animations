@@ -1,7 +1,7 @@
 <?php
 /**
- * Section Element: which elements of the site, what of them animates, and
- * what to do where the theme animates them too.
+ * Section Element: what kind of element (its type), which ones of the site,
+ * what of them animates, and what to do where the theme animates them too.
  *
  * @package Relevant_Animations
  *
@@ -16,6 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="rlan-card">
 	<h3 class="rlan-card__title"><?php esc_html_e( 'Which elements', 'relevant-animations' ); ?></h3>
+	<div class="rlan-row">
+		<span class="rlan-row__label"><?php esc_html_e( 'Element type', 'relevant-animations' ); ?></span>
+		<div class="rlan-row__field"><?php echo Relevant_Animations_Fields::types( $rule['type'] ); ?></div>
+	</div>
 	<div class="rlan-row">
 		<label class="rlan-row__label" for="rlan-selector"><?php esc_html_e( 'Selector', 'relevant-animations' ); ?></label>
 		<div class="rlan-row__field">

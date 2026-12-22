@@ -1,9 +1,8 @@
 <?php
 /**
- * The editor's Element settings (as Relevant Slider's): the Animation card
- * over all, the menu of sections (Relevant_Animations_Rules_Page::sections())
- * and the cards of the one open (assets/js/sections.js), the preview beside
- * them. One set of fields, filled with the element chosen (editor.js).
+ * The editor's Element settings (as Relevant Slider's): the menu of
+ * sections (Relevant_Animations_Rules_Page::sections()) and the cards of
+ * the one open (assets/js/sections.js), the preview beside them. One set of fields, filled with the element chosen (editor.js).
  *
  * @package Relevant_Animations
  *
@@ -17,7 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $rlan_sections = Relevant_Animations_Rules_Page::sections();
 ?>
 <div class="rlan-settings" id="rlan-settings-body" hidden>
-	<?php relevant_animations_view( 'rule-main', array( 'rule' => $rule ) ); ?>
 	<div class="rlan-settings__layout">
 		<nav class="rlan-sections" aria-label="<?php esc_attr_e( 'Settings sections', 'relevant-animations' ); ?>">
 			<?php foreach ( $rlan_sections as $rlan_key => $rlan_section ) : ?>

@@ -42,4 +42,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</form>
 	<?php relevant_animations_view( 'picker-modal' ); ?>
+	<?php relevant_animations_view( 'add-modal' ); ?>
 </div>

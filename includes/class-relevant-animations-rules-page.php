@@ -69,11 +69,11 @@ class Relevant_Animations_Rules_Page {
 	 */
 	public static function sections() {
 		return array(
-			'element' => array( __( 'Element', 'relevant-animations' ), 'dashicons-editor-code' ),
-			'motion'  => array( __( 'Motion', 'relevant-animations' ), 'dashicons-move' ),
-			'timing'  => array( __( 'Timing', 'relevant-animations' ), 'dashicons-clock' ),
-			'start'   => array( __( 'Start', 'relevant-animations' ), 'dashicons-controls-play' ),
-			'where'   => array( __( 'Where', 'relevant-animations' ), 'dashicons-admin-site-alt3' ),
+			'element'   => array( __( 'Element', 'relevant-animations' ), 'dashicons-editor-code' ),
+			'animation' => array( __( 'Animation', 'relevant-animations' ), 'dashicons-art' ),
+			'timing'    => array( __( 'Timing', 'relevant-animations' ), 'dashicons-clock' ),
+			'start'     => array( __( 'Start', 'relevant-animations' ), 'dashicons-controls-play' ),
+			'where'     => array( __( 'Where', 'relevant-animations' ), 'dashicons-admin-site-alt3' ),
 		);
 	}
 

@@ -27,7 +27,7 @@ class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
 		$this->assertStringContainsString( 'data-relevant-animations-unsaved', $html );
 		$this->assertSame( 1, substr_count( $html, '<form' ) );
 		foreach ( array( 'text', 'image', 'block' ) as $type ) {
-			$this->assertStringContainsString( 'class="button rlan-add__type" data-type="' . $type . '"', $html );
+			$this->assertStringContainsString( 'class="rlan-add-modal__type" data-type="' . $type . '"', $html );
 		}
 		// The settings: one set, hidden until an element is chosen.
 		$this->assertSame( 1, substr_count( $html, 'id="rlan-selector"' ) );
@@ -49,6 +49,31 @@ class Test_Relevant_Animations_Rules_Page extends Relevant_Animations_TestCase {
 		foreach ( array( 'turn', 'delete', 'duplicate', 'move', 'copy' ) as $key ) {
 			$this->assertStringContainsString( '%s', $texts[ $key ], $key );
 		}
+	}
+
+	public function test_add_element_is_a_block_before_the_tiles() {
+		$html = $this->page();
+		$grid = strpos( $html, '<div class="rlan-grid">' );
+		$add  = strpos( $html, '<div class="rlan-add">' );
+		$this->assertNotFalse( $grid );
+		$this->assertTrue( $grid < $add && $add < strpos( $html, 'id="rlan-tiles"' ) );
+		$this->assertStringContainsString( 'dashicons-plus-alt2 rlan-add__plus', $html );
+		$this->assertStringContainsString( 'id="rlan-add" aria-haspopup="dialog" aria-controls="rlan-add-modal"', $html );
+		// Its own block: no WordPress button.
+		$this->assertStringNotContainsString( 'button-primary rlan-add__toggle', $html );
+	}
+
+	public function test_the_window_to_add_an_element() {
+		$html  = $this->page();
+		$start = strpos( $html, '<dialog class="rlan-add-modal" id="rlan-add-modal" aria-labelledby="rlan-add-modal-title">' );
+		$this->assertNotFalse( $start );
+		// Outside the form, inside the page (its colors).
+		$this->assertGreaterThan( strpos( $html, '</form>' ), $start );
+		$modal = substr( $html, $start, strpos( $html, '</dialog>', $start ) - $start );
+		$this->assertSame( count( Relevant_Animations_Schema::types() ), substr_count( $modal, 'class="rlan-add-modal__type"' ) );
+		$this->assertSame( count( Relevant_Animations_Schema::types() ), substr_count( $modal, '<span class="rlan-add-modal__about">' ) );
+		$this->assertStringNotContainsString( '<span class="rlan-add-modal__about"></span>', $modal );
+		$this->assertStringContainsString( 'id="rlan-add-modal-close" aria-label="Close"', $modal );
 	}
 
 	public function test_a_notice_is_only_one_of_the_list() {

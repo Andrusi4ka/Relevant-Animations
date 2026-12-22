@@ -274,35 +274,48 @@
 		document.getElementById( 'rlan-rules-data' ).value = JSON.stringify( state.list );
 	}
 
-	function addMenu() {
+	// "Add element": a window with a card for each type (views/add-modal.php).
+	// Closed by a card, ×, Esc or a click beside it; a card adds its type.
+	function addModal() {
 		var toggle = document.getElementById( 'rlan-add' );
-		var menu = document.getElementById( 'rlan-add-menu' );
-		function open( yes ) {
-			menu.hidden = ! yes;
-			toggle.setAttribute( 'aria-expanded', yes ? 'true' : 'false' );
-		}
+		var dialog = document.getElementById( 'rlan-add-modal' );
+		var types = Array.prototype.slice.call( dialog.querySelectorAll( '.rlan-add-modal__type' ) );
+		var chosen = '';
 		toggle.addEventListener( 'click', function () {
-			open( menu.hidden );
+			chosen = '';
+			dialog.showModal();
+			types[ 0 ].focus();
 		} );
-		menu.querySelectorAll( '.rlan-add__type' ).forEach( function ( button ) {
+		types.forEach( function ( button, index ) {
 			button.addEventListener( 'click', function () {
-				open( false );
-				add( button.getAttribute( 'data-type' ) );
+				chosen = button.getAttribute( 'data-type' );
+				dialog.close();
+			} );
+			button.addEventListener( 'keydown', function ( event ) {
+				var step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[ event.key ];
+				if ( step ) {
+					event.preventDefault();
+					types[ ( index + step + types.length ) % types.length ].focus();
+				}
 			} );
 		} );
-		document.addEventListener( 'click', function ( event ) {
-			if ( ! menu.hidden && ! toggle.parentNode.contains( event.target ) ) {
-				open( false );
+		document.getElementById( 'rlan-add-modal-close' ).addEventListener( 'click', function () {
+			dialog.close();
+		} );
+		// Beside the window: on the dialog itself (its box fills it).
+		dialog.addEventListener( 'click', function ( event ) {
+			if ( event.target === dialog ) {
+				dialog.close();
 			}
 		} );
-		document.addEventListener( 'keydown', function ( event ) {
-			if ( 'Escape' === event.key && ! menu.hidden ) {
-				open( false );
+		dialog.addEventListener( 'close', function () {
+			if ( chosen ) {
+				add( chosen );
+			} else {
 				toggle.focus();
 			}
 		} );
 	}
-
 	function lastChosen() {
 		var index = 0;
 		try {
@@ -320,7 +333,7 @@
 		form.addEventListener( 'change', onChange );
 		// Before "unsaved changes" hears of the form being sent: it may not be.
 		form.addEventListener( 'submit', onSubmit, true );
-		addMenu();
+		addModal();
 		window.relevantAnimationsDrag.attach( document.getElementById( 'rlan-tiles' ), move );
 		choose( lastChosen() );
 	} );

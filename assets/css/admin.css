@@ -1,6 +1,34 @@
 /* Relevant Animations: the plugin's admin pages (Elements, Settings).
    The editor's tiles and "Add element": editor.css. */
 
+/* The plugin's one accent color, whatever the user's admin color scheme
+   (as Relevant Slider's). WordPress colors its own controls here (buttons,
+   focus rings, fields) with the scheme's --wp-admin-theme-color ("Modern":
+   #3858e9), and links with a color of the scheme's own: both set to the
+   plugin's. The picking window is inside .rlan-edit; "What's new" sets the
+   same in whats-new.css. */
+.rlan-edit,
+.wrap.rlan-settings {
+	--rlan-accent: #2271b1;
+	--rlan-accent-darker: #135e96;
+	--wp-admin-theme-color: var(--rlan-accent);
+	--wp-admin-theme-color--rgb: 34, 113, 177;
+	--wp-admin-theme-color-darker-10: var(--rlan-accent-darker);
+	--wp-admin-theme-color-darker-10--rgb: 19, 94, 150;
+	--wp-admin-theme-color-darker-20: #0a4b78;
+	--wp-admin-theme-color-darker-20--rgb: 10, 75, 120;
+}
+
+.rlan-edit a:not(.button),
+.wrap.rlan-settings a:not(.button) {
+	color: var(--rlan-accent);
+}
+
+.rlan-edit a:not(.button):hover,
+.wrap.rlan-settings a:not(.button):hover {
+	color: var(--rlan-accent-darker);
+}
+
 /* Settings: the roles with access. */
 .rlan-settings__roles {
 	max-width: 520px;
@@ -50,7 +78,7 @@
 }
 
 .rlan-switch[aria-checked="true"] {
-	background: var(--wp-admin-theme-color, #2271b1);
+	background: var(--rlan-accent);
 }
 
 .rlan-switch[aria-checked="true"]::after {
@@ -58,7 +86,7 @@
 }
 
 .rlan-switch:focus-visible {
-	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #2271b1);
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rlan-accent);
 	outline: none;
 }
 
@@ -106,8 +134,8 @@
 
 .rlan-pages__toggle:focus-visible,
 .rlan-pages__toggle[aria-expanded="true"] {
-	border-color: var(--wp-admin-theme-color, #2271b1);
-	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+	border-color: var(--rlan-accent);
+	box-shadow: 0 0 0 1px var(--rlan-accent);
 	outline: none;
 }
 
@@ -329,13 +357,13 @@ label.rlan-pages__item:hover {
 }
 
 .rlan-segmented__btn[aria-pressed="true"] {
-	color: #2271b1;
+	color: var(--rlan-accent);
 	background: #fff;
-	border-color: #2271b1;
+	border-color: var(--rlan-accent);
 }
 
 .rlan-segmented__btn:focus-visible {
-	outline: 2px solid #2271b1;
+	outline: 2px solid var(--rlan-accent);
 	outline-offset: 1px;
 }
 
@@ -524,7 +552,7 @@ label.rlan-pages__item:hover {
 }
 
 .rlan-save .handlediv:focus {
-	box-shadow: inset 0 0 0 2px #2271b1;
+	box-shadow: inset 0 0 0 2px var(--rlan-accent);
 	outline: 2px solid transparent;
 }
 

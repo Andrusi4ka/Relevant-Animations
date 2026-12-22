@@ -1,8 +1,9 @@
 <?php
 /**
  * The editor's Elements box (as Relevant Slider's Slides): the tiles, drawn
- * by assets/js/editor.js, and "Add element" with its three types. With no
- * element yet, a word on what one is and a bigger "Add element".
+ * by assets/js/editor.js, after "Add element" (a block the size of a
+ * tile; its window to choose the type: views/add-modal.php). With no element yet, a word on what
+ * one is above them.
  *
  * @package Relevant_Animations
  *
@@ -24,20 +25,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p><strong><?php esc_html_e( 'No elements yet', 'relevant-animations' ); ?></strong></p>
 			<p><?php esc_html_e( 'Add a text, an image or a block, give it the selector of what to animate on the site, and choose its animation.', 'relevant-animations' ); ?></p>
 		</div>
-		<ul class="rlan-tiles" id="rlan-tiles" aria-label="<?php esc_attr_e( 'Elements', 'relevant-animations' ); ?>"></ul>
-		<div class="rlan-add">
-			<button type="button" class="button button-primary rlan-add__toggle" id="rlan-add" aria-expanded="false" aria-controls="rlan-add-menu">
-				<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
-				<?php esc_html_e( 'Add element', 'relevant-animations' ); ?>
-			</button>
-			<div class="rlan-add__menu" id="rlan-add-menu" role="group" aria-label="<?php esc_attr_e( 'Element type', 'relevant-animations' ); ?>" hidden>
-				<?php foreach ( Relevant_Animations_Schema::types() as $rlan_type => $rlan_name ) : ?>
-					<button type="button" class="button rlan-add__type" data-type="<?php echo esc_attr( $rlan_type ); ?>">
-						<span class="dashicons <?php echo esc_attr( Relevant_Animations_Rules_Page::ICONS[ $rlan_type ] ); ?>" aria-hidden="true"></span>
-						<?php echo esc_html( $rlan_name ); ?>
-					</button>
-				<?php endforeach; ?>
+		<div class="rlan-grid">
+			<?php // "Add element": first, a block the size of a tile; it opens views/add-modal.php. ?>
+			<div class="rlan-add">
+				<button type="button" class="rlan-add__toggle" id="rlan-add" aria-haspopup="dialog" aria-controls="rlan-add-modal">
+					<span class="dashicons dashicons-plus-alt2 rlan-add__plus" aria-hidden="true"></span>
+					<span class="rlan-add__label"><?php esc_html_e( 'Add element', 'relevant-animations' ); ?></span>
+				</button>
 			</div>
+			<ul class="rlan-tiles" id="rlan-tiles" aria-label="<?php esc_attr_e( 'Elements', 'relevant-animations' ); ?>"></ul>
 		</div>
 	</div>
 </div>

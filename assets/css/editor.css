@@ -2,15 +2,17 @@
    tiles drawn by assets/js/editor.js, as Relevant Slider's slides; then an
    element's settings (views/editor-settings.php): cards, menu, switches. */
 
-.rlan-tiles {
+/* "Add element" first, then the tiles, in one grid: the list itself draws
+   no box, its tiles are the grid's (tiles-drag.js counts the list's only). */
+.rlan-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 	gap: 12px;
-	margin: 14px 0 0;
+	margin-top: 14px;
 }
 
-.rlan-tiles:empty {
-	display: none;
+.rlan-tiles {
+	display: contents;
 }
 
 .rlan-tile {
@@ -27,8 +29,8 @@
 }
 
 .rlan-tile.is-current {
-	border-color: var(--wp-admin-theme-color, #2271b1);
-	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+	border-color: var(--rlan-accent);
+	box-shadow: 0 0 0 1px var(--rlan-accent);
 }
 
 .rlan-tile.has-problem {
@@ -57,7 +59,7 @@
 }
 
 .rlan-tile__main:focus-visible {
-	box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+	box-shadow: inset 0 0 0 2px var(--rlan-accent);
 	outline: none;
 }
 
@@ -66,7 +68,7 @@
 	align-self: center;
 	width: 32px;
 	height: 32px;
-	color: var(--wp-admin-theme-color, #2271b1);
+	color: var(--rlan-accent);
 	font-size: 24px;
 	line-height: 32px;
 	background: #f0f6fc;
@@ -164,7 +166,7 @@
 .rlan-tile__duplicate:focus-visible,
 .rlan-tile__handle:hover,
 .rlan-tile__handle:focus-visible {
-	color: var(--wp-admin-theme-color, #2271b1);
+	color: var(--rlan-accent);
 	background: #f0f6fc;
 	outline: none;
 }
@@ -222,18 +224,17 @@
 }
 
 .rlan-tile.is-current .rlan-tile__number {
-	background: var(--wp-admin-theme-color, #2271b1);
+	background: var(--rlan-accent);
 }
 
-/* No element yet: a word on them, and a bigger "Add element". */
+/* No element yet: a word on them, over "Add element". */
 .rlan-tiles__empty {
 	margin-top: 14px;
-	padding: 28px 20px 8px;
+	padding: 24px 20px;
 	color: #50575e;
 	text-align: center;
 	border: 1px dashed #c3c4c7;
-	border-bottom: 0;
-	border-radius: 6px 6px 0 0;
+	border-radius: 6px;
 }
 
 .rlan-tiles__empty[hidden] {
@@ -252,57 +253,208 @@
 	margin: 6px auto 0;
 }
 
-.rlan-box.is-empty .rlan-add {
-	justify-content: center;
-	margin-top: 0;
-	padding: 14px 20px 28px;
-	border: 1px dashed #c3c4c7;
-	border-top: 0;
-	border-radius: 0 0 6px 6px;
-}
-
-.rlan-box.is-empty .rlan-add__toggle {
-	padding: 4px 18px;
-	font-size: 14px;
-	min-height: 40px;
-}
-
-/* "Add element" and its three types. */
+/* "Add element": a block the size of a tile, a plus in its middle; it
+   opens the window below. */
 .rlan-add {
-	position: relative;
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-	margin-top: 14px;
+	min-height: 82px;
+	border: 1px dashed #8c8f94;
+	border-radius: 6px;
+	transition: border-color 0.15s, background 0.15s;
 }
 
-.rlan-edit .rlan-add__toggle,
-.rlan-edit .rlan-add__type {
-	display: inline-flex;
+.rlan-add:hover,
+.rlan-add:focus-within {
+	border-color: var(--rlan-accent);
+	background: #f0f6fc;
+}
+
+.rlan-add__toggle {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	gap: 4px;
+	padding: 10px;
+	color: #50575e;
+	font: inherit;
+	font-weight: 600;
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
 }
 
-.rlan-add__toggle .dashicons,
-.rlan-add__type .dashicons {
-	width: 18px;
-	height: 18px;
+.rlan-add:hover .rlan-add__toggle,
+.rlan-add__toggle:focus-visible {
+	color: var(--rlan-accent);
+}
+
+.rlan-add__toggle:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--rlan-accent);
+	outline: none;
+}
+
+.rlan-add__plus.dashicons {
+	width: 32px;
+	height: 32px;
+	font-size: 32px;
+}
+
+/* The "Add element" window (views/add-modal.php): a card for each type. */
+.rlan-add-modal {
+	width: min(760px, 94vw);
+	max-height: 90vh;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.rlan-add-modal::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.rlan-add-modal__box {
+	padding: 20px 24px 24px;
+}
+
+.rlan-add-modal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.rlan-edit .rlan-add-modal__title {
+	margin: 0;
+	padding: 0;
 	font-size: 18px;
 }
 
-.rlan-add__menu {
+.rlan-add-modal__close {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	color: #50575e;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
 }
 
-.rlan-add__menu[hidden] {
-	display: none;
+.rlan-add-modal__close:hover,
+.rlan-add-modal__close:focus-visible {
+	color: #1d2327;
+	background: #f0f0f1;
+	outline: none;
 }
 
-/* An element's settings: the Animation card over all, then the menu, the
-   cards of the section open, and the preview, in view while they scroll.
+.rlan-add-modal__close .dashicons {
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+}
+
+.rlan-add-modal__intro {
+	margin: 4px 0 18px;
+	color: #50575e;
+}
+
+.rlan-add-modal__types {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.rlan-add-modal__type {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	min-height: 200px;
+	padding: 24px 16px 20px;
+	color: #1d2327;
+	font: inherit;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.rlan-add-modal__type:hover,
+.rlan-add-modal__type:focus-visible {
+	background: #f6fafd;
+	border-color: var(--rlan-accent);
+	box-shadow: 0 0 0 1px var(--rlan-accent);
+	outline: none;
+}
+
+.rlan-add-modal__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	color: var(--rlan-accent);
+	background: #f0f6fc;
+	border-radius: 50%;
+}
+
+.rlan-add-modal__icon .dashicons {
+	width: 36px;
+	height: 36px;
+	font-size: 36px;
+}
+
+.rlan-add-modal__name {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.rlan-add-modal__about {
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	.rlan-add-modal__types {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rlan-add-modal__type {
+		flex-direction: row;
+		min-height: 0;
+		padding: 14px;
+		text-align: left;
+		flex-wrap: wrap;
+	}
+
+	.rlan-add-modal__icon {
+		width: 48px;
+		height: 48px;
+	}
+
+	.rlan-add-modal__icon .dashicons {
+		width: 26px;
+		height: 26px;
+		font-size: 26px;
+	}
+
+	.rlan-add-modal__about {
+		flex-basis: 100%;
+	}
+}
+
+/* An element's settings: the menu, the cards of the section open, and the
+   preview, in view while they scroll.
    Narrower, the preview goes under them; narrower still, the menu is a row
    over the cards. */
 .rlan-settings {
@@ -314,7 +466,6 @@
 	grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
 	gap: 20px;
 	align-items: start;
-	margin-top: 16px;
 }
 
 .rlan-settings__cards {
@@ -400,18 +551,18 @@
 }
 
 .rlan-sections__item[aria-pressed="true"] {
-	color: var(--wp-admin-theme-color, #2271b1);
+	color: var(--rlan-accent);
 	font-weight: 600;
 	background: #f0f6fc;
 	border-color: #c5d9ed;
 }
 
 .rlan-sections__item[aria-pressed="true"] .dashicons {
-	color: var(--wp-admin-theme-color, #2271b1);
+	color: var(--rlan-accent);
 }
 
 .rlan-sections__item:focus-visible {
-	box-shadow: 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+	box-shadow: 0 0 0 2px var(--rlan-accent);
 	outline: none;
 }
 
@@ -435,10 +586,6 @@
 	background: #fff;
 	border: 1px solid #dcdcde;
 	border-radius: 6px;
-}
-
-.rlan-card--main {
-	background: #f6f7f7;
 }
 
 .rlan-edit .rlan-card__title {
@@ -484,19 +631,9 @@
 	min-width: 0;
 }
 
-/* The Animation card: the type and the animation side by side. */
-.rlan-main {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 14px 24px;
-}
-
-.rlan-main .rlan-row + .rlan-row {
-	margin-top: 0;
-}
-
-.rlan-main select {
-	min-width: 220px;
+/* The animation: the list as wide as its card. */
+#rlan-animation {
+	width: 100%;
 }
 
 .rlan-edit .rlan-types {
@@ -548,7 +685,7 @@
 }
 
 .rlan-toggle input:checked + .rlan-toggle__track {
-	background: var(--wp-admin-theme-color, #2271b1);
+	background: var(--rlan-accent);
 }
 
 .rlan-toggle input:checked + .rlan-toggle__track::after {
@@ -556,7 +693,7 @@
 }
 
 .rlan-toggle input:focus-visible + .rlan-toggle__track {
-	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #2271b1);
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rlan-accent);
 }
 
 .rlan-toggle__label {

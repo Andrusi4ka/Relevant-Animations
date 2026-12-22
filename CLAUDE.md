@@ -68,8 +68,8 @@ Relevant AS | View details | Check for updates» (тому **немає** `Plugi
   Помічники — `includes/functions.php` (`relevant_animations_view()`,
   `…_enqueue_style()`, `…_enqueue_script()`).
 - Розмітка сторінок — `views/*.php` (редактор: `editor` + `editor-elements`
-  (плитки, «Add element») + `editor-settings` (картка `rule-main`, меню й
-  розділи `rule-element`, `rule-motion`, `rule-timing`, `rule-start`,
+  (плитки, блок «Add element» + вікно `add-modal`) + `editor-settings` (меню
+  й розділи `rule-element`, `rule-animation`, `rule-timing`, `rule-start`,
   `rule-where` — картки; `rule-preview`), бічна `rule-save`; плитки й обмін
   полями з вибраним елементом — `editor.js`, перетягування плиток —
   `tiles-drag.js`, меню розділів — `sections.js`; рядок із
